@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renteformlen og eksponentiel vækst</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Renteformlen</h1>
+        <p>Arbejd med begyndelsesværdi, slutværdi, vækstrate og antal terminer</p>
+    </header>
+
+    <!-- Top card med formel og eksempler -->
+    <div class="formula-box">
+        <h3>Renteformlen</h3>
+        <p>Når en størrelse ændrer sig med den samme procentdel \( r \) i hver af \( n \) terminer, kan slutværdien beregnes med formlen:</p>
+        <p>$$ K = K_0 \cdot (1 + r)^n $$</p>
+        <div class="formula-group">
+            <div><strong>\( K_0 \) (Begyndelsesværdi):</strong> Startkapitalen eller den oprindelige værdi før første termin.</div>
+            <div><strong>\( K \) (Slutværdi):</strong> Kapitalen eller værdien efter \( n \) terminer.</div>
+            <div><strong>\( r \) (Vækstrate / rentefod):</strong> Den procentvise ændring pr. termin skrevet som decimaltal (positiv ved vækst, negativ ved fald).</div>
+            <div><strong>\( 1 + r \) (Fremskrivningsfaktor):</strong> Det tal, værdien ganges med for hver ny termin.</div>
+            <div><strong>\( n \) (Antal terminer):</strong> Antallet af perioder (f.eks. år, måneder eller timer), hvor ændringen sker.</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1 (Positiv vækst)</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2 (Negativ vækst)</button>
+        </div>
+
+        <div id="example-1" class="example-block">
+            <h4>Eksempel 1: Opsparing i banken</h4>
+            <p>Du indsætter \( 12\,000 \) kr. på en opsparingskonto med en fast årlig rente på \( 3{,}5\,\% \). Hvor meget står der på kontoen efter \( 6 \) år?</p>
+            <p>Vi har \( K_0 = 12\,000 \), \( r = 0{,}035 \) og \( n = 6 \). Fremskrivningsfaktoren er \( 1 + r = 1{,}035 \).</p>
+            <p>$$ K = 12\,000 \cdot 1{,}035^6 \approx 14\,751{,}06 $$</p>
+            <p>Efter \( 6 \) år står der altså ca. <strong>\( 14\,751{,}06 \) kr.</strong> på kontoen.</p>
+        </div>
+
+        <div id="example-2" class="example-block">
+            <h4>Eksempel 2: Værdiforringelse af en bil (negativ vækst)</h4>
+            <p>En ny bil koster \( 240\,000 \) kr. og falder i værdi med \( 14\,\% \) om året. Hvad er bilen værd efter \( 5 \) år?</p>
+            <p>Da værdien falder, er \( r = -0{,}14 \), hvilket giver fremskrivningsfaktoren \( 1 + (-0{,}14) = 0{,}86 \), og \( n = 5 \).</p>
+            <p>$$ K = 240\,000 \cdot 0{,}86^5 \approx 112\,902{,}49 $$</p>
+            <p>Efter \( 5 \) år er bilen altså ca. <strong>\( 112\,902{,}49 \) kr.</strong> værd.</p>
+        </div>
+    </div>
+
+    <!-- Opgave 1 -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Børneopsparing</span>
+        <p>Ved et barns fødsel indsætter bedsteforældrene \( 15\,000 \) kr. på en børneopsparing med en fast årlig rente på \( 4\,\% \).</p>
+        <p>Hvor meget står der på kontoen efter \( 18 \) år? (Angiv svaret i kroner med to decimaler)</p>
+        <div class="input-section">
+            <label for="q1">Slutværdi \( K \) (kr.): </label>
+            <input type="number" id="q1" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q1', 30387.25)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box"><strong>Hint:</strong> Indsæt \( K_0 = 15\,000 \), \( r = 0{,}04 \) og \( n = 18 \) i renteformlen \( K = K_0 \cdot (1 + r)^n \).</div>
+        <div id="sol-q1" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi kender \( K_0 = 15\,000 \), \( r = 0{,}04 \) og \( n = 18 \).<br>
+            $$ K = 15\,000 \cdot (1 + 0{,}04)^{18} = 15\,000 \cdot 1{,}04^{18} \approx 30\,387{,}25 $$
+            Der står \( 30\,387{,}25 \) kr. på kontoen efter \( 18 \) år.
+        </div>
+    </div>
+
+    <!-- Opgave 2 -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Værdiforringelse af maskine</span>
+        <p>En virksomhed køber en produktionsmaskine til \( 180\,000 \) kr. Maskinens værdi afskrives med \( 12\,\% \) om året.</p>
+        <p>Hvad er maskinen bogført til efter \( 7 \) år? (Angiv svaret i kroner med to decimaler)</p>
+        <div class="input-section">
+            <label for="q2">Slutværdi \( K \) (kr.): </label>
+            <input type="number" id="q2" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', 73561.60)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box"><strong>Hint:</strong> Når værdien falder med \( 12\,\% \) pr. år, er \( r = -0{,}12 \), så fremskrivningsfaktoren er \( 1 - 0{,}12 = 0{,}88 \).</div>
+        <div id="sol-q2" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( K_0 = 180\,000 \), \( r = -0{,}12 \) og \( n = 7 \).<br>
+            $$ K = 180\,000 \cdot (1 - 0{,}12)^7 = 180\,000 \cdot 0{,}88^7 \approx 73\,561{,}60 $$
+            Maskinen er bogført til \( 73\,561{,}60 \) kr. efter \( 7 \) år.
+        </div>
+    </div>
+
+    <!-- Opgave 3 -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Find startkapitalen</span>
+        <p>Efter \( 10 \) år på en konto med en fast årlig rente på \( 3\,\% \) er en opsparing vokset til \( 26\,878{,}33 \) kr.</p>
+        <p>Hvor stort et beløb \( K_0 \) blev der oprindeligt sat ind på kontoen? (Afrund til nærmeste hele krone)</p>
+        <div class="input-section">
+            <label for="q3">Begyndelsesværdi \( K_0 \) (kr.): </label>
+            <input type="number" id="q3" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q3', 20000)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box"><strong>Hint:</strong> Isolér \( K_0 \) i formlen \( K = K_0 \cdot (1 + r)^n \) ved at dividere \( K \) med \( (1 + r)^n \).</div>
+        <div id="sol-q3" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi kender \( K = 26\,878{,}33 \), \( r = 0{,}03 \) og \( n = 10 \).<br>
+            $$ 26\,878{,}33 = K_0 \cdot 1{,}03^{10} \iff K_0 = \frac{26\,878{,}33}{1{,}03^{10}} \approx 20\,000 $$
+            Der blev oprindeligt indsat \( 20\,000 \) kr. på kontoen.
+        </div>
+    </div>
+
+    <!-- Opgave 4 -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Befolkningstal før fraflytning</span>
+        <p>En ø har oplevet en årlig befolkningstilbagegang på \( 2{,}5\,\% \) gennem de seneste \( 8 \) år. I dag bor der \( 4\,083 \) indbyggere på øen.</p>
+        <p>Hvor mange indbyggere \( K_0 \) boede der på øen for \( 8 \) år siden? (Afrund til nærmeste hele tal)</p>
+        <div class="input-section">
+            <label for="q4">Begyndelsesværdi \( K_0 \) (indbyggere): </label>
+            <input type="number" id="q4" step="1" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q4', 5000)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box"><strong>Hint:</strong> Et fald på \( 2{,}5\,\% \) giver \( r = -0{,}025 \), altså fremskrivningsfaktoren \( 0{,}975 \). Beregn \( K_0 = \frac{K}{(1 + r)^n} \).</div>
+        <div id="sol-q4" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( K = 4\,083 \), \( r = -0{,}025 \) og \( n = 8 \).<br>
+            $$ 4\,083 = K_0 \cdot (1 - 0{,}025)^8 \iff K_0 = \frac{4\,083}{0{,}975^8} \approx 5\,000 $$
+            Der boede \( 5\,000 \) indbyggere på øen for \( 8 \) år siden.
+        </div>
+    </div>
+
+    <!-- Opgave 5 -->
+    <div class="card">
+        <span class="task-title">Opgave 5: Find den årlige rente</span>
+        <p>En investering på \( 50\,000 \) kr. er på \( 6 \) år vokset til \( 67\,004{,}78 \) kr.</p>
+        <p>Hvad har den gennemsnitlige årlige rente \( r \) været? (Angiv svaret i procent med én decimal, f.eks. 4.5 for \( 4{,}5\,\% \))</p>
+        <div class="input-section">
+            <label for="q5">Årlig rente \( r \) (%): </label>
+            <input type="number" id="q5" step="0.1" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q5', 5)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box"><strong>Hint:</strong> Brug at \( 1 + r = \left(\frac{K}{K_0}\right)^{\frac{1}{n}} \) (den \( n \)-te rod af \( \frac{K}{K_0} \)), og træk derefter \( 1 \) fra for at finde \( r \).</div>
+        <div id="sol-q5" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( K_0 = 50\,000 \), \( K = 67\,004{,}78 \) og \( n = 6 \).<br>
+            $$ 67\,004{,}78 = 50\,000 \cdot (1 + r)^6 \iff 1 + r = \left(\frac{67\,004{,}78}{50\,000}\right)^{\frac{1}{6}} \approx 1{,}05 $$
+            Heraf får vi \( r = 1{,}05 - 1 = 0{,}05 \), hvilket svarer til en årlig rente på \( 5\,\% \).
+        </div>
+    </div>
+
+    <!-- Opgave 6 -->
+    <div class="card">
+        <span class="task-title">Opgave 6: Nedbrydning af medicin i kroppen</span>
+        <p>En patient får \( 400 \) mg af et lægemiddel. Efter \( 5 \) timer er der kun \( 131{,}07 \) mg tilbage i blodet.</p>
+        <p>Med hvor mange procent falder mængden af medicin pr. time? (Angiv faldet som et positivt procenttal)</p>
+        <div class="input-section">
+            <label for="q6">Procentvist fald pr. time (%): </label>
+            <input type="number" id="q6" step="0.1" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q6', 20)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q6')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q6')">Løsning</button>
+        </div>
+        <div id="feedback-q6" class="feedback"></div>
+        <div id="hint-q6" class="hint-box"><strong>Hint:</strong> Beregn \( 1 + r = \left(\frac{131{,}07}{400}\right)^{\frac{1}{5}} \). Når du trækker \( 1 \) fra, får du en negativ værdi for \( r \), som viser det procentvise fald pr. time.</div>
+        <div id="sol-q6" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( K_0 = 400 \), \( K = 131{,}07 \) og \( n = 5 \).<br>
+            $$ 131{,}07 = 400 \cdot (1 + r)^5 \iff 1 + r = \left(\frac{131{,}07}{400}\right)^{\frac{1}{5}} \approx 0{,}80 $$
+            Så \( r = 0{,}80 - 1 = -0{,}20 \). Mængden af medicin falder altså med \( 20\,\% \) pr. time.
+        </div>
+    </div>
+
+    <!-- Opgave 7 -->
+    <div class="card">
+        <span class="task-title">Opgave 7: Hvor mange år tager det?</span>
+        <p>Du indsætter \( 10\,000 \) kr. til en fast årlig rente på \( 6\,\% \).</p>
+        <p>Hvor mange hele år \( n \) går der, før kapitalen første gang overstiger \( 15\,000 \) kr.?</p>
+        <div class="input-section">
+            <label for="q7">Antal år \( n \): </label>
+            <input type="number" id="q7" step="1" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q7', 7)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q7')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q7')">Løsning</button>
+        </div>
+        <div id="feedback-q7" class="feedback"></div>
+        <div id="hint-q7" class="hint-box"><strong>Hint:</strong> Løs ligningen \( 15\,000 = 10\,000 \cdot 1{,}06^n \) ved hjælp af logaritmer: \( n = \frac{\log(15\,000 / 10\,000)}{\log(1{,}06)} \), og rund op til nærmeste hele år.</div>
+        <div id="sol-q7" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi sætter \( K = 15\,000 \), \( K_0 = 10\,000 \) og \( r = 0{,}06 \):<br>
+            $$ 15\,000 = 10\,000 \cdot 1{,}06^n \iff 1{,}06^n = 1{,}5 $$
+            $$ n = \frac{\log(1{,}5)}{\log(1{,}06)} \approx 6{,}96 $$
+            Efter \( 6 \) år er kapitalen \( 14\,185{,}19 \) kr., og efter \( 7 \) år er den \( 15\,036{,}30 \) kr. Der går altså \( 7 \) hele år.
+        </div>
+    </div>
+
+    <!-- Opgave 8: Forståelsesopgave 1 -->
+    <div class="card">
+        <span class="task-title">Opgave 8: Aflæsning af renteformlen</span>
+        <p>Udviklingen i antallet af abonnenter på et magasin beskrives ved formlen \( K = 2\,400 \cdot 1{,}045^n \), hvor \( n \) er antal måneder efter lanceringen.</p>
+        <p>Hvilket udsagn beskriver modellen korrekt?</p>
+        <div class="input-section">
+            <label class="mc-option"><input type="radio" name="mc8" value="wrong1"> Ved lanceringen var der \( 1\,045 \) abonnenter, og tallet stiger med \( 2\,400 \) om måneden.</label>
+            <label class="mc-option"><input type="radio" name="mc8" value="correct"> Ved lanceringen var der \( 2\,400 \) abonnenter, og tallet vokser med \( 4{,}5\,\% \) om måneden.</label>
+            <label class="mc-option"><input type="radio" name="mc8" value="wrong2"> Ved lanceringen var der \( 2\,400 \) abonnenter, og tallet vokser med \( 104{,}5\,\% \) om måneden.</label>
+            <label class="mc-option"><input type="radio" name="mc8" value="wrong3"> Ved lanceringen var der \( 2\,400 \) abonnenter, og tallet vokser med \( 45\,\% \) om måneden.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkMC('mc8', 'feedback-q8')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q8')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q8')">Løsning</button>
+        </div>
+        <div id="feedback-q8" class="feedback"></div>
+        <div id="hint-q8" class="hint-box"><strong>Hint:</strong> Sammenlign \( K = 2\,400 \cdot 1{,}045^n \) med \( K = K_0 \cdot (1 + r)^n \). Hvad er \( K_0 \), og hvad bliver \( r \), når \( 1 + r = 1{,}045 \)?</div>
+        <div id="sol-q8" class="sol-box">
+            <strong>Løsning:</strong><br>
+            I formlen \( K = K_0 \cdot (1 + r)^n \) aflæser vi \( K_0 = 2\,400 \) og \( 1 + r = 1{,}045 \).<br>
+            Da \( r = 1{,}045 - 1 = 0{,}045 \), svarer det til en månedlig vækst på \( 4{,}5\,\% \). Det rigtige udsagn er derfor: <em>"Ved lanceringen var der \( 2\,400 \) abonnenter, og tallet vokser med \( 4{,}5\,\% \) om måneden."</em>
+        </div>
+    </div>
+
+    <!-- Opgave 9: Forståelsesopgave 2 -->
+    <div class="card">
+        <span class="task-title">Opgave 9: Halvering ved gentaget procentvist fald</span>
+        <p>En størrelse falder med \( 10\,\% \) pr. termin. En elev påstår, at størrelsen derfor er faldet til \( 0 \) efter \( 10 \) terminer, fordi \( 10 \cdot 10\,\% = 100\,\% \).</p>
+        <p>Hvilket udsagn forklarer bedst, hvorfor elevens påstand er forkert?</p>
+        <div class="input-section">
+            <label class="mc-option"><input type="radio" name="mc9" value="wrong1"> Eleven har regnet rigtigt, for \( 1 - 10 \cdot 0{,}10 = 0 \).</label>
+            <label class="mc-option"><input type="radio" name="mc9" value="wrong2"> Fordi man skal lægge \( 10\,\% \) til i stedet for at trække fra, så \( K = K_0 \cdot 1{,}10^{10} \).</label>
+            <label class="mc-option"><input type="radio" name="mc9" value="correct"> Fordi man i hver termin ganger med \( 0{,}90 \), så efter \( 10 \) terminer er \( K = K_0 \cdot 0{,}90^{10} \approx 0{,}349 \cdot K_0 \) (ca. \( 34{,}9\,\% \) tilbage).</label>
+            <label class="mc-option"><input type="radio" name="mc9" value="wrong3"> Fordi man kun kan bruge renteformlen, når \( r \) er positiv.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkMC('mc9', 'feedback-q9')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q9')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q9')">Løsning</button>
+        </div>
+        <div id="feedback-q9" class="feedback"></div>
+        <div id="hint-q9" class="hint-box"><strong>Hint:</strong> I renteformlen bliver de \( 10\,\% \) trukket fra den nye, mindre værdi i hver termin – ikke fra den oprindelige værdi \( K_0 \) hver gang.</div>
+        <div id="sol-q9" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Når en størrelse falder med \( 10\,\% \) pr. termin, er \( r = -0{,}10 \), og fremskrivningsfaktoren er \( 1 + (-0{,}10) = 0{,}90 \).<br>
+            Efter \( 10 \) terminer har vi:
+            $$ K = K_0 \cdot 0{,}90^{10} \approx 0{,}3487 \cdot K_0 $$
+            Der er altså stadig ca. \( 34{,}9\,\% \) af startværdien tilbage. Det rigtige udsagn er derfor det tredje udsagn.
+        </div>
+    </div>
+
+    <!-- Opgave 10: Sidste mere krævende opgave -->
+    <div class="card trap-card">
+        <span class="info-badge">Til de hurtige</span>
+        <span class="task-title task-trap">Opgave 10: Ændret rente undervejs</span>
+        <p>En opsparing på \( 25\,000 \) kr. står først på en konto i \( 4 \) år til en årlig rente på \( 3\,\% \). Derefter flyttes hele beløbet til en ny konto med en årlig rente på \( 5{,}5\,\% \), hvor det står i yderligere \( 6 \) år.</p>
+        <p>Hvor meget står der på kontoen efter de i alt \( 10 \) år? (Angiv svaret i kroner med to decimaler)</p>
+        <div class="input-section">
+            <label for="q10">Slutværdi efter \( 10 \) år (kr.): </label>
+            <input type="number" id="q10" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check trap-btn" onclick="checkAnswer('q10', 38896.81)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q10')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q10')">Løsning</button>
+        </div>
+        <div id="feedback-q10" class="feedback"></div>
+        <div id="hint-q10" class="hint-box"><strong>Hint:</strong> Opdel beregningen i to trin: Find først saldoen \( K_4 \) efter de første \( 4 \) år med \( r_1 = 0{,}03 \), og brug derefter dette beløb som begyndelsesværdi for de næste \( 6 \) år med \( r_2 = 0{,}055 \).</div>
+        <div id="sol-q10" class="sol-box">
+            <strong>Løsning:</strong><br>
+            1. Efter de første \( 4 \) år med \( r_1 = 0{,}03 \):
+            $$ K_4 = 25\,000 \cdot 1{,}03^4 \approx 28\,137{,}72 $$
+            2. Derefter forrentes beløbet i \( 6 \) år med \( r_2 = 0{,}055 \):
+            $$ K_{10} = 25\,000 \cdot 1{,}03^4 \cdot 1{,}055^6 \approx 38\,896{,}81 $$
+            Efter \( 10 \) år står der altså \( 38\,896{,}81 \) kr. på kontoen.
+        </div>
+    </div>
+
+    <script>
+        function toggleBox(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+        }
+
+        function checkAnswer(id, correctVal) {
+            const inputEl = document.getElementById(id);
+            const feedbackEl = document.getElementById('feedback-' + id);
+            const rawVal = inputEl.value.replace(',', '.');
+            const userVal = parseFloat(rawVal);
+
+            if (isNaN(userVal)) {
+                feedbackEl.textContent = "Indtast venligst et tal før du tjekker dit svar.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            const tolerance = correctVal >= 1000 ? 0.5 : 0.05;
+
+            if (Math.abs(userVal - correctVal) <= tolerance) {
+                feedbackEl.textContent = "Flot! Dit svar er helt rigtigt.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Ikke helt rigtigt endnu. Prøv igen eller brug et hint!";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+
+        function checkMC(radioName, feedbackId) {
+            const selected = document.querySelector('input[name="' + radioName + '"]:checked');
+            const feedbackEl = document.getElementById(feedbackId);
+
+            if (!selected) {
+                feedbackEl.textContent = "Vælg venligst et af udsagnene først.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            if (selected.value === "correct") {
+                feedbackEl.textContent = "Rigtigt! Du har forstået sammenhængen i renteformlen.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Desværre ikke rigtigt. Læs spørgsmålet igen og tænk over, hvad de enkelte størrelser i renteformlen betyder.";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+    </script>
+</body>
+</html>

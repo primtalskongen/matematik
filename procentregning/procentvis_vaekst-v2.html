@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procentvis vækst og fremskrivningsfaktor</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Procentvis vækst</h1>
+        <p>Arbejd med begyndelsesværdi, slutværdi og fremskrivningsfaktor</p>
+    </header>
+
+    <!-- Top card med formel og eksempler -->
+    <div class="formula-box">
+        <h3>Formlen for procentvis vækst</h3>
+        <p>Når en størrelse ændrer sig med en bestemt procentdel, kan slutværdien beregnes ved hjælp af Formel 1:</p>
+        <p>$$ S = B \cdot (1 + r) $$</p>
+        <div class="formula-group">
+            <div><strong>\( B \) (Begyndelsesværdi):</strong> Den oprindelige værdi før ændringen.</div>
+            <div><strong>\( S \) (Slutværdi):</strong> Den nye værdi efter ændringen.</div>
+            <div><strong>\( r \) (Vækstrate):</strong> Den procentvise ændring skrevet som decimaltal (positiv ved stigning, negativ ved fald).</div>
+            <div><strong>\( 1 + r \) (Fremskrivningsfaktor):</strong> Det tal, man ganger begyndelsesværdien med for at få slutværdien.</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1 (Stigning)</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2 (Fald)</button>
+        </div>
+
+        <div id="example-1" class="example-block">
+            <h4>Eksempel 1: Prisstigning</h4>
+            <p>En elcykel koster \( 14\,000 \) kr., og prisen stiger med \( 8\,\% \). Hvad er den nye pris?</p>
+            <p>Vi har \( B = 14\,000 \) og \( r = 0{,}08 \). Fremskrivningsfaktoren er \( 1 + r = 1 + 0{,}08 = 1{,}08 \).</p>
+            <p>$$ S = 14\,000 \cdot 1{,}08 = 15\,120 $$</p>
+            <p>Den nye pris på elcyklen er altså <strong>\( 15\,120 \) kr.</strong></p>
+        </div>
+
+        <div id="example-2" class="example-block">
+            <h4>Eksempel 2: Tilbud og rabat (negativ vækst)</h4>
+            <p>En vinterjakke koster normalt \( 1\,200 \) kr., men sættes ned med \( 25\,\% \). Hvad er tilbudsprisen?</p>
+            <p>Da prisen falder, er vækstraten negativ: \( r = -0{,}25 \). Fremskrivningsfaktoren bliver \( 1 + (-0{,}25) = 0{,}75 \).</p>
+            <p>$$ S = 1\,200 \cdot 0{,}75 = 900 $$</p>
+            <p>Tilbudsprisen er altså <strong>\( 900 \) kr.</strong></p>
+        </div>
+    </div>
+
+    <!-- Opgave 1 -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Ny månedsløn</span>
+        <p>Sofie har en månedsløn på \( 28\,500 \) kr. Ved en lønforhandling stiger hendes løn med \( 4\,\% \).</p>
+        <p>Hvad er Sofies nye månedsløn i kroner?</p>
+        <div class="input-section">
+            <label for="q1">Slutværdi \( S \) (kr.): </label>
+            <input type="number" id="q1" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q1', 29640)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box"><strong>Hint:</strong> Omskriv \( 4\,\% \) til decimaltallet \( r = 0{,}04 \), find fremskrivningsfaktoren \( 1 + r \), og gang med begyndelsesværdien \( B = 28\,500 \).</div>
+        <div id="sol-q1" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi kender \( B = 28\,500 \) og \( r = 0{,}04 \).<br>
+            Fremskrivningsfaktoren er \( 1 + 0{,}04 = 1{,}04 \).<br>
+            $$ S = 28\,500 \cdot 1{,}04 = 29\,640 $$
+            Sofies nye månedsløn er \( 29\,640 \) kr.
+        </div>
+    </div>
+
+    <!-- Opgave 2 -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Udsalg på elektronik</span>
+        <p>En bærbar computer har en normalpris på \( 8\,400 \) kr. På Black Friday sættes prisen ned med \( 15\,\% \).</p>
+        <p>Hvad koster computeren på udsalg?</p>
+        <div class="input-section">
+            <label for="q2">Udsalgspris \( S \) (kr.): </label>
+            <input type="number" id="q2" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', 7140)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box"><strong>Hint:</strong> Når prisen falder med \( 15\,\% \), er \( r = -0{,}15 \). Hvad bliver fremskrivningsfaktoren \( 1 + r \)?</div>
+        <div id="sol-q2" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Begyndelsesværdien er \( B = 8\,400 \), og vækstraten er \( r = -0{,}15 \).<br>
+            Fremskrivningsfaktoren er \( 1 + (-0{,}15) = 0{,}85 \).<br>
+            $$ S = 8\,400 \cdot 0{,}85 = 7\,140 $$
+            Computeren koster \( 7\,140 \) kr. på udsalg.
+        </div>
+    </div>
+
+    <!-- Opgave 3 -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Find den oprindelige pris</span>
+        <p>Et par løbesko er sat ned med \( 20\,\% \) og koster nu \( 960 \) kr.</p>
+        <p>Hvad var skoenes oprindelige pris \( B \) før rabatten?</p>
+        <div class="input-section">
+            <label for="q3">Oprindelig pris \( B \) (kr.): </label>
+            <input type="number" id="q3" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q3', 1200)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box"><strong>Hint:</strong> Du kender slutværdien \( S = 960 \) og fremskrivningsfaktoren \( 1 + (-0{,}20) = 0{,}80 \). Isolér \( B \) i formlen \( S = B \cdot (1 + r) \) ved at dividere med fremskrivningsfaktoren.</div>
+        <div id="sol-q3" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( S = 960 \) og \( r = -0{,}20 \), så \( 1 + r = 0{,}80 \).<br>
+            Indsætter vi i formlen, får vi:
+            $$ 960 = B \cdot 0{,}80 \iff B = \frac{960}{0{,}80} = 1\,200 $$
+            Den oprindelige pris var \( 1\,200 \) kr.
+        </div>
+    </div>
+
+    <!-- Opgave 4 -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Pris før huslejestigning</span>
+        <p>Efter en årlig regulering på \( 3{,}5\,\% \) koster en studiebolig nu \( 4\,968 \) kr. om måneden.</p>
+        <p>Hvad kostede studieboligen om måneden før huslejestigningen?</p>
+        <div class="input-section">
+            <label for="q4">Oprindelig husleje \( B \) (kr.): </label>
+            <input type="number" id="q4" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q4', 4800)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box"><strong>Hint:</strong> Her kender du slutværdien \( S = 4\,968 \) og stigningen \( r = 0{,}035 \). Dividér slutværdien med fremskrivningsfaktoren \( 1 + r \).</div>
+        <div id="sol-q4" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( S = 4\,968 \) og \( r = 0{,}035 \), så fremskrivningsfaktoren er \( 1 + 0{,}035 = 1{,}035 \).<br>
+            $$ 4\,968 = B \cdot 1{,}035 \iff B = \frac{4\,968}{1{,}035} = 4\,800 $$
+            Studieboligen kostede \( 4\,800 \) kr. før stigningen.
+        </div>
+    </div>
+
+    <!-- Opgave 5 -->
+    <div class="card">
+        <span class="task-title">Opgave 5: Medlemsudvikling i en sportsklub</span>
+        <p>En tennisklub havde sidste år \( 320 \) medlemmer. I år er medlemstallet steget til \( 368 \) medlemmer.</p>
+        <p>Hvor mange procent er medlemstallet steget med? (Angiv svaret i procent, f.eks. 12 for \( 12\,\% \))</p>
+        <div class="input-section">
+            <label for="q5">Procentvis stigning (%): </label>
+            <input type="number" id="q5" step="0.01" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q5', 15)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box"><strong>Hint:</strong> Find først fremskrivningsfaktoren ved at beregne \( 1 + r = \frac{S}{B} \). Træk derefter \( 1 \) fra for at finde \( r \), og omskriv til procent.</div>
+        <div id="sol-q5" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi kender \( B = 320 \) og \( S = 368 \).<br>
+            $$ 368 = 320 \cdot (1 + r) \iff 1 + r = \frac{368}{320} = 1{,}15 $$
+            Heraf får vi \( r = 1{,}15 - 1 = 0{,}15 \), hvilket svarer til en stigning på \( 15\,\% \).
+        </div>
+    </div>
+
+    <!-- Opgave 6 -->
+    <div class="card">
+        <span class="task-title">Opgave 6: Procentvist prisfald på en smartphone</span>
+        <p>En smartphone kostede ved lanceringen \( 6\,500 \) kr., men et halvt år senere sælges den for \( 5\,460 \) kr.</p>
+        <p>Hvor mange procent er prisen faldet med? (Angiv faldet som et positivt procenttal, f.eks. 10 for et fald på \( 10\,\% \))</p>
+        <div class="input-section">
+            <label for="q6">Procentvist fald (%): </label>
+            <input type="number" id="q6" step="0.01" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q6', 16)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q6')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q6')">Løsning</button>
+        </div>
+        <div id="feedback-q6" class="feedback"></div>
+        <div id="hint-q6" class="hint-box"><strong>Hint:</strong> Beregn \( 1 + r = \frac{5\,460}{6\,500} \). Da tallet er mindre end \( 1 \), bliver \( r \) negativ, når du trækker \( 1 \) fra.</div>
+        <div id="sol-q6" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( B = 6\,500 \) og \( S = 5\,460 \).<br>
+            $$ 5\,460 = 6\,500 \cdot (1 + r) \iff 1 + r = \frac{5\,460}{6\,500} = 0{,}84 $$
+            Trækker vi \( 1 \) fra, får vi \( r = 0{,}84 - 1 = -0{,}16 \).<br>
+            Prisen er altså faldet med \( 16\,\% \).
+        </div>
+    </div>
+
+    <!-- Opgave 7 -->
+    <div class="card">
+        <span class="task-title">Opgave 7: Vandforbrug i en husstand</span>
+        <p>En familie installerer sparebrusere og sænker deres årlige vandregning fra \( 9\,200 \) kr. med \( 12{,}5\,\% \).</p>
+        <p>Hvad bliver familiens nye årlige vandregning?</p>
+        <div class="input-section">
+            <label for="q7">Ny vandregning \( S \) (kr.): </label>
+            <input type="number" id="q7" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q7', 8050)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q7')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q7')">Løsning</button>
+        </div>
+        <div id="feedback-q7" class="feedback"></div>
+        <div id="hint-q7" class="hint-box"><strong>Hint:</strong> Et fald på \( 12{,}5\,\% \) giver \( r = -0{,}125 \). Find fremskrivningsfaktoren \( 1 + (-0{,}125) \) og gang med \( 9\,200 \).</div>
+        <div id="sol-q7" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi kender \( B = 9\,200 \) og \( r = -0{,}125 \).<br>
+            Fremskrivningsfaktoren er \( 1 - 0{,}125 = 0{,}875 \).<br>
+            $$ S = 9\,200 \cdot 0{,}875 = 8\,050 $$
+            Den nye årlige vandregning bliver \( 8\,050 \) kr.
+        </div>
+    </div>
+
+    <!-- Opgave 8: Forståelsesopgave 1 -->
+    <div class="card">
+        <span class="task-title">Opgave 8: Betydningen af fremskrivningsfaktoren</span>
+        <p>I en model for værdien af en brugt bil gælder sammenhængen \( S = B \cdot 0{,}88 \), hvor \( B \) er bilens værdi ved årets start, og \( S \) er værdien ved årets slutning.</p>
+        <p>Hvilket udsagn beskriver ændringen i bilens værdi korrekt?</p>
+        <div class="input-section">
+            <label class="mc-option"><input type="radio" name="mc8" value="wrong1"> Bilens værdi er steget med \( 88\,\% \).</label>
+            <label class="mc-option"><input type="radio" name="mc8" value="wrong2"> Bilens værdi er faldet med \( 88\,\% \).</label>
+            <label class="mc-option"><input type="radio" name="mc8" value="correct"> Bilens værdi er faldet med \( 12\,\% \).</label>
+            <label class="mc-option"><input type="radio" name="mc8" value="wrong3"> Bilens værdi er steget med \( 0{,}88\,\% \).</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkMC('mc8', 'feedback-q8')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q8')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q8')">Løsning</button>
+        </div>
+        <div id="feedback-q8" class="feedback"></div>
+        <div id="hint-q8" class="hint-box"><strong>Hint:</strong> Sammenlign tallet \( 0{,}88 \) med \( 1 + r \). Hvilken værdi må \( r \) have, når \( 1 + r = 0{,}88 \)?</div>
+        <div id="sol-q8" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Fremskrivningsfaktoren er \( 1 + r = 0{,}88 \).<br>
+            Trækker vi \( 1 \) fra på begge sider, får vi:
+            $$ r = 0{,}88 - 1 = -0{,}12 $$
+            Da \( r \) er negativ, er der tale om et fald på \( 12\,\% \). Det rigtige udsagn er derfor: <em>"Bilens værdi er faldet med \( 12\,\% \)."</em>
+        </div>
+    </div>
+
+    <!-- Opgave 9: Forståelsesopgave 2 -->
+    <div class="card">
+        <span class="task-title">Opgave 9: Sammenhæng mellem vækstrate og fremskrivningsfaktor</span>
+        <p>Antallet af brugere på en ny streamingtjeneste vokser i løbet af en måned med \( 105\,\% \).</p>
+        <p>Hvilket udsagn om fremskrivningsfaktoren \( 1 + r \) er korrekt?</p>
+        <div class="input-section">
+            <label class="mc-option"><input type="radio" name="mc9" value="wrong1"> Fremskrivningsfaktoren er \( 1{,}05 \), fordi man lægger \( 0{,}05 \) til \( 1 \).</label>
+            <label class="mc-option"><input type="radio" name="mc9" value="correct"> Fremskrivningsfaktoren er \( 2{,}05 \), fordi \( r = 1{,}05 \) og \( 1 + r = 2{,}05 \).</label>
+            <label class="mc-option"><input type="radio" name="mc9" value="wrong2"> Fremskrivningsfaktoren er \( 105 \), fordi man ganger direkte med procenttallet.</label>
+            <label class="mc-option"><input type="radio" name="mc9" value="wrong3"> Fremskrivningsfaktoren er \( 0{,}05 \), fordi væksten er over \( 100\,\% \).</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkMC('mc9', 'feedback-q9')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q9')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q9')">Løsning</button>
+        </div>
+        <div id="feedback-q9" class="feedback"></div>
+        <div id="hint-q9" class="hint-box"><strong>Hint:</strong> Husk at \( 100\,\% \) som decimaltal er \( 1{,}00 \). Hvad bliver \( 105\,\% \) skrevet som decimaltal?</div>
+        <div id="sol-q9" class="sol-box">
+            <strong>Løsning:</strong><br>
+            En stigning på \( 105\,\% \) svarer til vækstraten:
+            $$ r = \frac{105}{100} = 1{,}05 $$
+            Indsætter vi \( r = 1{,}05 \) i fremskrivningsfaktoren, får vi:
+            $$ 1 + r = 1 + 1{,}05 = 2{,}05 $$
+            Det rigtige udsagn er derfor: <em>"Fremskrivningsfaktoren er \( 2{,}05 \), fordi \( r = 1{,}05 \) og \( 1 + r = 2{,}05 \)."</em>
+        </div>
+    </div>
+
+    <!-- Opgave 10: Sidste mere krævende opgave -->
+    <div class="card trap-card">
+        <span class="info-badge">Til de hurtige</span>
+        <span class="task-title task-trap">Opgave 10: To prisændringer i træk</span>
+        <p>En aktie koster ved ugens start \( 500 \) kr. Først stiger kursen med \( 20\,\% \), og dagen efter falder den nye kurs med \( 20\,\% \).</p>
+        <p>Hvad koster aktien til sidst i kroner?</p>
+        <div class="input-section">
+            <label for="q10">Slutværdi efter begge ændringer (kr.): </label>
+            <input type="number" id="q10" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check trap-btn" onclick="checkAnswer('q10', 480)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q10')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q10')">Løsning</button>
+        </div>
+        <div id="feedback-q10" class="feedback"></div>
+        <div id="hint-q10" class="hint-box"><strong>Hint:</strong> Pas på ikke at tro, at en stigning på \( 20\,\% \) og et fald på \( 20\,\% \) udligner hinanden! Beregn prisen efter stigningen først, og brug derefter den nye pris som begyndelsesværdi for faldet.</div>
+        <div id="sol-q10" class="sol-box">
+            <strong>Løsning:</strong><br>
+            1. Først stiger aktien med \( 20\,\% \) (\( r_1 = 0{,}20 \)):
+            $$ S_1 = 500 \cdot (1 + 0{,}20) = 500 \cdot 1{,}20 = 600 $$
+            2. Derefter falder den nye pris på \( 600 \) kr. med \( 20\,\% \) (\( r_2 = -0{,}20 \)):
+            $$ S_2 = 600 \cdot (1 - 0{,}20) = 600 \cdot 0{,}80 = 480 $$
+            Aktien koster altså \( 480 \) kr. til sidst (et samlet fald på \( 4\,\% \), fordi \( 1{,}20 \cdot 0{,}80 = 0{,}96 \)).
+        </div>
+    </div>
+
+    <script>
+        function toggleBox(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+        }
+
+        function checkAnswer(id, correctVal) {
+            const inputEl = document.getElementById(id);
+            const feedbackEl = document.getElementById('feedback-' + id);
+            const rawVal = inputEl.value.replace(',', '.');
+            const userVal = parseFloat(rawVal);
+
+            if (isNaN(userVal)) {
+                feedbackEl.textContent = "Indtast venligst et tal før du tjekker dit svar.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            if (Math.abs(userVal - correctVal) < 0.01) {
+                feedbackEl.textContent = "Flot! Dit svar er helt rigtigt.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Ikke helt rigtigt endnu. Prøv igen eller brug et hint!";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+
+        function checkMC(radioName, feedbackId) {
+            const selected = document.querySelector('input[name="' + radioName + '"]:checked');
+            const feedbackEl = document.getElementById(feedbackId);
+
+            if (!selected) {
+                feedbackEl.textContent = "Vælg venligst et af udsagnene først.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            if (selected.value === "correct") {
+                feedbackEl.textContent = "Rigtigt! Du har aflæst fremskrivningsfaktoren korrekt.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Desværre ikke rigtigt. Tænk over forskellen mellem fremskrivningsfaktoren (1 + r) og selve vækstraten r.";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+    </script>
+</body>
+</html>
