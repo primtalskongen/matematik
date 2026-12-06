@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Periodeændringer i renter</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Periodeændringer i renter</h1>
+        <p>Omskriv renter mellem lange og korte terminer (år, halvår, kvartal og måned)</p>
+    </header>
+
+    <!-- Top card med teori og eksempler -->
+    <div class="formula-box">
+        <h3>Sammenhæng mellem renter for forskellige terminer</h3>
+        <p>Når en kapital forrentes over en lang periode (f.eks. ét år), skal det give præcis samme slutværdi, som hvis den forrentes over \( n \) kortere delperioder (f.eks. \( 12 \) måneder eller \( 4 \) kvartaler). Derfor er fremskrivningsfaktorerne forbundet ved:</p>
+        <p>$$ 1 + r_{\text{lang}} = (1 + r_{\text{kort}})^n $$</p>
+        <div class="formula-group">
+            <div><strong>Fra kort til lang periode:</strong> Hvis du kender renten \( r_{\text{kort}} \) for den korte termin, finder du renten for den lange periode ved:<br>
+            $$ r_{\text{lang}} = (1 + r_{\text{kort}})^n - 1 $$</div>
+            <div><strong>Fra lang til kort periode:</strong> Hvis du kender renten \( r_{\text{lang}} \) for den lange termin, finder du renten for den korte periode ved:<br>
+            $$ r_{\text{kort}} = \sqrt[n]{1 + r_{\text{lang}}} - 1 = (1 + r_{\text{lang}})^{\frac{1}{n}} - 1 $$</div>
+            <div><strong>Typiske værdier af \( n \) på ét år:</strong> \( n = 2 \) for halvår, \( n = 4 \) for kvartaler, \( n = 12 \) for måneder og \( n = 365 \) for dage.</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1 (Fra lang til kort periode)</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2 (Fra kort til lang periode)</button>
+        </div>
+
+        <div id="example-1" class="example-block">
+            <h4>Eksempel 1: Omregn årlig rente til halvårlig rente</h4>
+            <p>En opsparingskonto har en årlig rente på \( r_{\text{år}} = 5\,\% \). Hvad svarer det til i halvårlig rente?</p>
+            <p>Da der går \( n = 2 \) halvår på ét år, indsætter vi \( r_{\text{lang}} = 0{,}05 \) og \( n = 2 \):</p>
+            <p>$$ r_{\text{halvår}} = \sqrt[2]{1 + 0{,}05} - 1 = \sqrt{1{,}05} - 1 \approx 1{,}0247 - 1 = 0{,}0247 $$</p>
+            <p>Den halvårlige rente er altså ca. <strong>\( 2{,}47\,\% \)</strong> (bemærk at den er lidt lavere end \( \frac{5\,\%}{2} = 2{,}5\,\% \) på grund af renters rente).</p>
+        </div>
+
+        <div id="example-2" class="example-block">
+            <h4>Eksempel 2: Omregn kvartalsrente til årlig rente</h4>
+            <p>Et lån har en kvartalsrente på \( r_{\text{kvartal}} = 1{,}5\,\% \). Hvad er den tilsvarende årlige rente?</p>
+            <p>Da der går \( n = 4 \) kvartaler på ét år, indsætter vi \( r_{\text{kort}} = 0{,}015 \) og \( n = 4 \):</p>
+            <p>$$ r_{\text{år}} = (1 + 0{,}015)^4 - 1 = 1{,}015^4 - 1 \approx 1{,}0614 - 1 = 0{,}0614 $$</p>
+            <p>Den årlige rente er altså ca. <strong>\( 6{,}14\,\% \)</strong>.</p>
+        </div>
+    </div>
+
+    <!-- Opgave 1: Lang til kort periode (år -> måned) -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Årlig rente til månedlig rente</span>
+        <p>En bank tilbyder et billån med en effektiv årlig rente på \( 6\,\% \) (\( r_{\text{år}} = 0{,}06 \)).</p>
+        <p>Hvad svarer det til i månedlig rente? (Angiv svaret i procent med tre decimaler, f.eks. 0.450 for \( 0{,}450\,\% \))</p>
+        <div class="input-section">
+            <label for="q1">Månedlig rente \( r_{\text{måned}} \) (%): </label>
+            <input type="number" id="q1" step="0.001" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q1', 0.487, 0.005)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box"><strong>Hint:</strong> Der er \( n = 12 \) måneder på et år. Brug formlen \( r_{\text{måned}} = (1 + r_{\text{år}})^{\frac{1}{12}} - 1 \) med \( r_{\text{år}} = 0{,}06 \), og gang resultatet med \( 100 \).</div>
+        <div id="sol-q1" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi går fra lang til kort periode med \( r_{\text{år}} = 0{,}06 \) og \( n = 12 \):<br>
+            $$ r_{\text{måned}} = (1 + 0{,}06)^{\frac{1}{12}} - 1 = 1{,}06^{\frac{1}{12}} - 1 \approx 1{,}004868 - 1 = 0{,}004868 $$
+            Omskrevet til procent er den månedlige rente \( 0{,}487\,\% \).
+        </div>
+    </div>
+
+    <!-- Opgave 2: Lang til kort periode (år -> kvartal) -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Årlig rente til kvartalsrente</span>
+        <p>En kassekredit har en årlig rente på \( 8{,}4\,\% \) (\( r_{\text{år}} = 0{,}084 \)), men renten tilskrives hvert kvartal.</p>
+        <p>Hvad er kvartalsrenten i procent? (Angiv svaret i procent med to decimaler, f.eks. 2.10)</p>
+        <div class="input-section">
+            <label for="q2">Kvartalsrente \( r_{\text{kvartal}} \) (%): </label>
+            <input type="number" id="q2" step="0.01" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', 2.04, 0.02)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box"><strong>Hint:</strong> Et år består af \( n = 4 \) kvartaler. Beregn \( r_{\text{kvartal}} = \sqrt[4]{1 + 0{,}084} - 1 \) og omskriv til procent.</div>
+        <div id="sol-q2" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( r_{\text{år}} = 0{,}084 \) og \( n = 4 \) kvartaler pr. år:<br>
+            $$ r_{\text{kvartal}} = \sqrt[4]{1{,}084} - 1 = 1{,}084^{\frac{1}{4}} - 1 \approx 1{,}020366 - 1 = 0{,}020366 $$
+            Kvartalsrenten er altså \( 2{,}04\,\% \).
+        </div>
+    </div>
+
+    <!-- Opgave 3: Kort til lang periode (måned -> år) -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Månedlig rente til årlig rente</span>
+        <p>Et forbrugslån reklamerer med en månedlig rente på blot \( 0{,}75\,\% \) (\( r_{\text{måned}} = 0{,}0075 \)).</p>
+        <p>Hvad svarer det til i årlig rente? (Angiv svaret i procent med to decimaler)</p>
+        <div class="input-section">
+            <label for="q3">Årlig rente \( r_{\text{år}} \) (%): </label>
+            <input type="number" id="q3" step="0.01" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q3', 9.38, 0.02)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box"><strong>Hint:</strong> Nu går du fra kort til lang periode med \( n = 12 \) måneder og \( r_{\text{måned}} = 0{,}0075 \). Brug formlen \( r_{\text{år}} = (1 + r_{\text{måned}})^{12} - 1 \).</div>
+        <div id="sol-q3" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi indsætter \( r_{\text{måned}} = 0{,}0075 \) og \( n = 12 \) i formlen:<br>
+            $$ r_{\text{år}} = (1 + 0{,}0075)^{12} - 1 = 1{,}0075^{12} - 1 \approx 1{,}093807 - 1 = 0{,}093807 $$
+            Den årlige rente er altså \( 9{,}38\,\% \) (hvilket er højere end \( 12 \cdot 0{,}75\,\% = 9{,}00\,\% \)).
+        </div>
+    </div>
+
+    <!-- Opgave 4: Forståelsesopgave (multiple choice uden "Forståelsesopgave" i overskriften) -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Halvårlig rente og renters rente</span>
+        <p>En obligation giver en halvårlig rente på præcis \( 3\,\% \) (\( r_{\text{halvår}} = 0{,}03 \)).</p>
+        <p>Hvilket udsagn om den tilsvarende årlige rente \( r_{\text{år}} \) er korrekt?</p>
+        <div class="input-section">
+            <label class="mc-option"><input type="radio" name="mc4" value="wrong1"> Den årlige rente er præcis \( 6{,}00\,\% \), fordi \( 2 \cdot 3\,\% = 6\,\% \).</label>
+            <label class="mc-option"><input type="radio" name="mc4" value="correct"> Den årlige rente er \( 6{,}09\,\% \), fordi \( (1 + 0{,}03)^2 - 1 = 0{,}0609 \).</label>
+            <label class="mc-option"><input type="radio" name="mc4" value="wrong2"> Den årlige rente er \( 5{,}91\,\% \), fordi man får rente to gange om året.</label>
+            <label class="mc-option"><input type="radio" name="mc4" value="wrong3"> Den årlige rente er \( 1{,}49\,\% \), fordi \( \sqrt{1{,}03} - 1 \approx 0{,}0149 \).</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkMC('mc4', 'feedback-q4')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box"><strong>Hint:</strong> Et halvår er den korte periode, og et helt år er den lange periode (\( n = 2 \) halvår pr. år). Brug \( r_{\text{år}} = (1 + r_{\text{halvår}})^2 - 1 \).</div>
+        <div id="sol-q4" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Da et år består af \( n = 2 \) halvår, beregnes den årlige rente som:
+            $$ r_{\text{år}} = (1 + 0{,}03)^2 - 1 = 1{,}03^2 - 1 = 1{,}0609 - 1 = 0{,}0609 $$
+            Det svarer til \( 6{,}09\,\% \). De ekstra \( 0{,}09\,\% \) skyldes, at man i andet halvår også får \( 3\,\% \) i rente af første halvårs rente. Det andet udsagn er korrekt.
+        </div>
+    </div>
+
+    <!-- Opgave 5: Sidste mere krævende opgave -->
+    <div class="card trap-card">
+        <span class="info-badge">Til de hurtige</span>
+        <span class="task-title task-trap">Opgave 5: Fra kvartalsrente til månedlig rente</span>
+        <p>En opsparingskonto giver en kvartalsrente på \( 1{,}8\,\% \) (\( r_{\text{kvartal}} = 0{,}018 \)).</p>
+        <p>Hvad svarer det til i månedlig rente \( r_{\text{måned}} \)? (Angiv svaret i procent med tre decimaler, f.eks. 0.580)</p>
+        <div class="input-section">
+            <label for="q5">Månedlig rente \( r_{\text{måned}} \) (%): </label>
+            <input type="number" id="q5" step="0.001" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check trap-btn" onclick="checkAnswer('q5', 0.596, 0.005)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box"><strong>Hint:</strong> Der går \( n = 3 \) måneder på ét kvartal. Du kan derfor gå direkte fra kvartal (lang periode) til måned (kort periode) med \( r_{\text{måned}} = (1 + 0{,}018)^{\frac{1}{3}} - 1 \) – eller først regne kvartalsrenten om til årlig rente (\( n = 4 \)) og derefter til månedlig rente (\( n = 12 \)).</div>
+        <div id="sol-q5" class="sol-box">
+            <strong>Løsning:</strong><br>
+            <strong>Metode 1 (direkte mellem kvartal og måned):</strong><br>
+            Da et kvartal svarer til \( n = 3 \) måneder, har vi:
+            $$ r_{\text{måned}} = (1 + 0{,}018)^{\frac{1}{3}} - 1 = 1{,}018^{\frac{1}{3}} - 1 \approx 1{,}005964 - 1 = 0{,}005964 $$
+            <strong>Metode 2 (via årlig rente):</strong><br>
+            1. Årlig rente: \( r_{\text{år}} = 1{,}018^4 - 1 \approx 0{,}073967 \) (\( 7{,}40\,\% \)).<br>
+            2. Månedlig rente: \( r_{\text{måned}} = (1{,}073967)^{\frac{1}{12}} - 1 \approx 0{,}005964 \).<br>
+            Den månedlige rente er altså \( 0{,}596\,\% \).
+        </div>
+    </div>
+
+    <script>
+        function toggleBox(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+        }
+
+        function checkAnswer(id, correctVal, customTol) {
+            const inputEl = document.getElementById(id);
+            const feedbackEl = document.getElementById('feedback-' + id);
+            const rawVal = inputEl.value.replace(',', '.');
+            const userVal = parseFloat(rawVal);
+            const tol = customTol || 0.01;
+
+            if (isNaN(userVal)) {
+                feedbackEl.textContent = "Indtast venligst et tal før du tjekker dit svar.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            if (Math.abs(userVal - correctVal) <= tol) {
+                feedbackEl.textContent = "Flot! Dit svar er helt rigtigt.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Ikke helt rigtigt endnu. Prøv igen eller brug et hint!";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+
+        function checkMC(radioName, feedbackId) {
+            const selected = document.querySelector('input[name="' + radioName + '"]:checked');
+            const feedbackEl = document.getElementById(feedbackId);
+
+            if (!selected) {
+                feedbackEl.textContent = "Vælg venligst et af udsagnene først.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            if (selected.value === "correct") {
+                feedbackEl.textContent = "Rigtigt! Du har styr på renters rente ved periodeændringer.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Desværre ikke rigtigt. Husk at bruge formlen 1 + r_lang = (1 + r_kort)^n i stedet for bare at gange eller dividere renten.";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+    </script>
+</body>
+</html>
