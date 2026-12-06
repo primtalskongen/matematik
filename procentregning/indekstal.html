@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indekstal og procentvis udvikling</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Indekstal</h1>
+        <p>Sammenlign udvikling over tid ved hjælp af basisår og formlen \( S = B \cdot (1 + r) \)</p>
+    </header>
+
+    <!-- Top card med teori og eksempler -->
+    <div class="formula-box">
+        <h3>Indekstal og procentvis ændring</h3>
+        <p>Indekstal bruges til at vise den relative udvikling i en størrelse i forhold til et valgt <strong>basisår</strong>, som altid sættes til indeks \( 100 \).</p>
+        <p>Sammenhængen mellem talværdier og indekstal kan beregnes med formlen for procentvis vækst:</p>
+        <p>$$ S = B \cdot (1 + r) $$</p>
+        <div class="formula-group">
+            <div><strong>Basisår (indeks \( 100 \)):</strong> Det år, man sammenligner alle andre år med. Her er begyndelsesværdien \( B \) (talværdi i basisåret) og begyndelsesindekset \( 100 \).</div>
+            <div><strong>Sammenhæng mellem tal og indeks:</strong> Den procentvise ændring \( r \) fra basisåret til et nyt år er den samme for både talværdierne og indekstallene:<br>
+            \( \text{Tal}_{ny} = \text{Tal}_{basis} \cdot (1 + r) \) &nbsp;og&nbsp; \( \text{Indeks}_{ny} = 100 \cdot (1 + r) \).</div>
+            <div><strong>Fra indeks til procentvis ændring:</strong> Da \( \text{Indeks}_{ny} = 100 \cdot (1 + r) \), kan man hurtigt aflæse \( r \) som \( \frac{\text{Indeks}_{ny} - 100}{100} \). For eksempel svarer indeks \( 114{,}5 \) til \( r = 0{,}145 \) (en stigning på \( 14{,}5\,\% \)), mens indeks \( 92 \) svarer til \( r = -0{,}08 \) (et fald på \( 8\,\% \)).</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1 (Find indekstal)</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2 (Find talværdi ud fra indeks)</button>
+        </div>
+
+        <div id="example-1" class="example-block">
+            <h4>Eksempel 1: Beregn indekstal ud fra talværdier</h4>
+            <p>En biografbillet kostede \( 80 \) kr. i basisåret 2018 (indeks \( 100 \)) og \( 100 \) kr. i 2023. Hvad er indekstallet i 2023?</p>
+            <p>1. Find vækstfaktoren \( 1 + r \) med \( B = 80 \) og \( S = 100 \):
+            $$ 100 = 80 \cdot (1 + r) \iff 1 + r = \frac{100}{80} = 1{,}25 $$
+            2. Brug den samme vækstfaktor på basisindekset \( B_{indeks} = 100 \):
+            $$ S_{indeks} = 100 \cdot 1{,}25 = 125 $$
+            Indekstallet i 2023 er altså <strong>\( 125 \)</strong> (en stigning på \( 25\,\% \) siden 2018).</p>
+        </div>
+
+        <div id="example-2" class="example-block">
+            <h4>Eksempel 2: Beregn talværdi ud fra indekstal</h4>
+            <p>I 2019 (basisår, indeks \( 100 \)) havde en forening \( 450 \) medlemmer. I 2024 er indekstallet faldet til \( 88 \). Hvor mange medlemmer har foreningen i 2024?</p>
+            <p>1. Ud fra indekstallet \( 88 \) finder vi vækstfaktoren: \( 88 = 100 \cdot (1 + r) \iff 1 + r = 0{,}88 \) (et fald på \( 12\,\% \)).<br>
+            2. Indsæt \( B = 450 \) og \( 1 + r = 0{,}88 \) i formlen \( S = B \cdot (1 + r) \):
+            $$ S = 450 \cdot 0{,}88 = 396 $$
+            Foreningen har altså <strong>\( 396 \) medlemmer</strong> i 2024.</p>
+        </div>
+    </div>
+
+    <!-- Opgave 1: Nemmest - Alle talværdier kendte, indekstal ukendte -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Udvikling i gennemsnitlig elpris (basisår 2019)</span>
+        <p>Tabellen viser den gennemsnitlige danske elpris (inkl. afgifter og moms) for en almindelig husstand i øre pr. kWh fra 2019 til 2024, med <strong>2019 som basisår</strong>.</p>
+        <p>Brug formlen \( S = B \cdot (1 + r) \) til at beregne de manglende indekstal i tabellen (angiv med én decimal).</p>
+
+        <div class="table-responsive">
+            <table class="prob-table">
+                <thead>
+                    <tr>
+                        <th>Årstal</th>
+                        <th>2019</th>
+                        <th>2020</th>
+                        <th>2021</th>
+                        <th>2022</th>
+                        <th>2023</th>
+                        <th>2024</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Elpris (øre/kWh)</th>
+                        <td>220</td>
+                        <td>209</td>
+                        <td>264</td>
+                        <td>418</td>
+                        <td>275</td>
+                        <td>253</td>
+                    </tr>
+                    <tr>
+                        <th>Indeks (2019 = 100)</th>
+                        <td><strong>100</strong></td>
+                        <td><input type="number" id="q1-1" step="0.1" placeholder="Indeks"></td>
+                        <td><input type="number" id="q1-2" step="0.1" placeholder="Indeks"></td>
+                        <td><input type="number" id="q1-3" step="0.1" placeholder="Indeks"></td>
+                        <td><input type="number" id="q1-4" step="0.1" placeholder="Indeks"></td>
+                        <td><input type="number" id="q1-5" step="0.1" placeholder="Indeks"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkTable('q1', [
+                {id: 'q1-1', val: 95, label: '2020'},
+                {id: 'q1-2', val: 120, label: '2021'},
+                {id: 'q1-3', val: 190, label: '2022'},
+                {id: 'q1-4', val: 125, label: '2023'},
+                {id: 'q1-5', val: 115, label: '2024'}
+            ])">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box"><strong>Hint:</strong> I basisåret 2019 er \( B = 220 \). For hvert år finder du først fremskrivningsfaktoren \( 1 + r = \frac{S}{220} \) og ganger derefter med \( 100 \) for at få indekstallet.</div>
+        <div id="sol-q1" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Med \( B = 220 \) som basisværdi finder vi \( 1 + r = \frac{S}{220} \) og beregner \( \text{Indeks} = 100 \cdot (1 + r) \):
+            <ul>
+                <li><strong>2020:</strong> \( 209 = 220 \cdot (1 + r) \iff 1 + r = \frac{209}{220} = 0{,}95 \Rightarrow \text{Indeks} = 100 \cdot 0{,}95 = 95 \) (et fald på \( 5\,\% \))</li>
+                <li><strong>2021:</strong> \( 264 = 220 \cdot (1 + r) \iff 1 + r = \frac{264}{220} = 1{,}20 \Rightarrow \text{Indeks} = 100 \cdot 1{,}20 = 120 \)</li>
+                <li><strong>2022:</strong> \( 418 = 220 \cdot (1 + r) \iff 1 + r = \frac{418}{220} = 1{,}90 \Rightarrow \text{Indeks} = 100 \cdot 1{,}90 = 190 \)</li>
+                <li><strong>2023:</strong> \( 275 = 220 \cdot (1 + r) \iff 1 + r = \frac{275}{220} = 1{,}25 \Rightarrow \text{Indeks} = 100 \cdot 1{,}25 = 125 \)</li>
+                <li><strong>2024:</strong> \( 253 = 220 \cdot (1 + r) \iff 1 + r = \frac{253}{220} = 1{,}15 \Rightarrow \text{Indeks} = 100 \cdot 1{,}15 = 115 \)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Opgave 2: Nem - Alle talværdier kendte, indekstal ukendte (basisår midt i perioden) -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Antal elbiler i Danmark (basisår 2021)</span>
+        <p>Tabellen viser det afrundede antal indregistrerede elbiler (i tusinder) i Danmark fra 2019 til 2024. Her er <strong>2021 valgt som basisår</strong> (indeks \( 100 \)).</p>
+        <p>Beregn de manglende indekstal i tabellen med én decimal.</p>
+
+        <div class="table-responsive">
+            <table class="prob-table">
+                <thead>
+                    <tr>
+                        <th>Årstal</th>
+                        <th>2019</th>
+                        <th>2020</th>
+                        <th>2021</th>
+                        <th>2022</th>
+                        <th>2023</th>
+                        <th>2024</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Elbiler (1.000 stk.)</th>
+                        <td>16</td>
+                        <td>32</td>
+                        <td>64</td>
+                        <td>112</td>
+                        <td>200</td>
+                        <td>344</td>
+                    </tr>
+                    <tr>
+                        <th>Indeks (2021 = 100)</th>
+                        <td><input type="number" id="q2-1" step="0.1" placeholder="Indeks"></td>
+                        <td><input type="number" id="q2-2" step="0.1" placeholder="Indeks"></td>
+                        <td><strong>100</strong></td>
+                        <td><input type="number" id="q2-3" step="0.1" placeholder="Indeks"></td>
+                        <td><input type="number" id="q2-4" step="0.1" placeholder="Indeks"></td>
+                        <td><input type="number" id="q2-5" step="0.1" placeholder="Indeks"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkTable('q2', [
+                {id: 'q2-1', val: 25, label: '2019'},
+                {id: 'q2-2', val: 50, label: '2020'},
+                {id: 'q2-3', val: 175, label: '2022'},
+                {id: 'q2-4', val: 312.5, label: '2023'},
+                {id: 'q2-5', val: 537.5, label: '2024'}
+            ])">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box"><strong>Hint:</strong> Da 2021 er basisår, er \( B = 64 \) for alle beregninger – også for årene 2019 og 2020 før basisåret. Beregn \( 1 + r = \frac{S}{64} \) og gang med \( 100 \).</div>
+        <div id="sol-q2" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Begyndelsesværdien i basisåret 2021 er \( B = 64 \). Vi beregner \( 1 + r = \frac{S}{64} \) og derefter \( \text{Indeks} = 100 \cdot (1 + r) \):
+            <ul>
+                <li><strong>2019:</strong> \( 16 = 64 \cdot (1 + r) \iff 1 + r = \frac{16}{64} = 0{,}25 \Rightarrow \text{Indeks} = 100 \cdot 0{,}25 = 25 \)</li>
+                <li><strong>2020:</strong> \( 32 = 64 \cdot (1 + r) \iff 1 + r = \frac{32}{64} = 0{,}50 \Rightarrow \text{Indeks} = 100 \cdot 0{,}50 = 50 \)</li>
+                <li><strong>2022:</strong> \( 112 = 64 \cdot (1 + r) \iff 1 + r = \frac{112}{64} = 1{,}75 \Rightarrow \text{Indeks} = 100 \cdot 1{,}75 = 175 \)</li>
+                <li><strong>2023:</strong> \( 200 = 64 \cdot (1 + r) \iff 1 + r = \frac{200}{64} = 3{,}125 \Rightarrow \text{Indeks} = 100 \cdot 3{,}125 = 312{,}5 \)</li>
+                <li><strong>2024:</strong> \( 344 = 64 \cdot (1 + r) \iff 1 + r = \frac{344}{64} = 5{,}375 \Rightarrow \text{Indeks} = 100 \cdot 5{,}375 = 537{,}5 \)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Opgave 3: Forståelsesopgave (multiple choice uden "Forståelsesopgave" i overskriften) -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Aflæsning af udvikling ud fra indekstal</span>
+        <p>En virksomheds omsætning indekseres med 2020 som basisår (indeks \( 100 \)). I 2022 er indekstallet \( 118 \), og i 2024 er indekstallet \( 94 \).</p>
+        <p>Hvilket udsagn beskriver omsætningens udvikling korrekt?</p>
+        <div class="input-section">
+            <label class="mc-option"><input type="radio" name="mc3" value="wrong1"> Omsætningen steg med \( 118\,\% \) fra 2020 til 2022 og faldt med \( 94\,\% \) fra 2020 til 2024.</label>
+            <label class="mc-option"><input type="radio" name="mc3" value="correct"> Omsætningen steg med \( 18\,\% \) fra 2020 til 2022 og var i 2024 \( 6\,\% \) lavere end i 2020.</label>
+            <label class="mc-option"><input type="radio" name="mc3" value="wrong2"> Omsætningen var \( 118 \) mio. kr. i 2022 og \( 94 \) mio. kr. i 2024.</label>
+            <label class="mc-option"><input type="radio" name="mc3" value="wrong3"> Omsætningen faldt med \( 24\,\% \) fra 2022 til 2024.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkMC('mc3', 'feedback-q3')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box"><strong>Hint:</strong> Sammenlign hvert indekstal med basisindekset \( B = 100 \) ved hjælp af \( S = 100 \cdot (1 + r) \).</div>
+        <div id="sol-q3" class="sol-box">
+            <strong>Løsning:</strong><br>
+            - Fra 2020 (indeks \( 100 \)) til 2022 (indeks \( 118 \)): \( 118 = 100 \cdot (1 + r) \iff r = 0{,}18 \), dvs. en stigning på \( 18\,\% \).<br>
+            - Fra 2020 (indeks \( 100 \)) til 2024 (indeks \( 94 \)): \( 94 = 100 \cdot (1 + r) \iff r = -0{,}06 \), dvs. \( 6\,\% \) lavere end i 2020.<br>
+            Det andet udsagn er derfor korrekt.
+        </div>
+    </div>
+
+    <!-- Opgave 4: Sværere - Både ukendte indekstal og ukendte talværdier -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Prisudvikling på en pakke smør (basisår 2019)</span>
+        <p>Tabellen viser normalprisen i kroner for en pakke smør (200 g) samt indekstallene med <strong>2019 som basisår</strong>. Nogle af tallene mangler.</p>
+        <p>Beregn de 5 manglende værdier i tabellen ved hjælp af \( S = B \cdot (1 + r) \).</p>
+
+        <div class="table-responsive">
+            <table class="prob-table">
+                <thead>
+                    <tr>
+                        <th>Årstal</th>
+                        <th>2019</th>
+                        <th>2020</th>
+                        <th>2021</th>
+                        <th>2022</th>
+                        <th>2023</th>
+                        <th>2024</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Pris (kr.)</th>
+                        <td>20,00</td>
+                        <td><input type="number" id="q4-1" step="0.01" placeholder="Pris"></td>
+                        <td>22,00</td>
+                        <td><input type="number" id="q4-3" step="0.01" placeholder="Pris"></td>
+                        <td>26,00</td>
+                        <td><input type="number" id="q4-5" step="0.01" placeholder="Pris"></td>
+                    </tr>
+                    <tr>
+                        <th>Indeks (2019 = 100)</th>
+                        <td><strong>100</strong></td>
+                        <td>105</td>
+                        <td><input type="number" id="q4-2" step="0.1" placeholder="Indeks"></td>
+                        <td>145</td>
+                        <td><input type="number" id="q4-4" step="0.1" placeholder="Indeks"></td>
+                        <td>138</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkTable('q4', [
+                {id: 'q4-1', val: 21, label: 'Pris 2020'},
+                {id: 'q4-2', val: 110, label: 'Indeks 2021'},
+                {id: 'q4-3', val: 29, label: 'Pris 2022'},
+                {id: 'q4-4', val: 130, label: 'Indeks 2023'},
+                {id: 'q4-5', val: 27.6, label: 'Pris 2024'}
+            ])">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box"><strong>Hint:</strong> I 2019 er \( B = 20{,}00 \). Når du kender indekstallet (f.eks. \( 105 \) i 2020), er \( 1 + r = \frac{105}{100} = 1{,}05 \), og du kan beregne prisen som \( S = 20{,}00 \cdot 1{,}05 \). Når du kender prisen, finder du \( 1 + r = \frac{S}{20{,}00} \) og ganger med \( 100 \).</div>
+        <div id="sol-q4" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Basisværdien i 2019 er \( B = 20{,}00 \) kr.
+            <ul>
+                <li><strong>Pris 2020 (indeks 105):</strong> \( 105 = 100 \cdot (1 + r) \Rightarrow 1 + r = 1{,}05 \). Dermed er \( S = 20{,}00 \cdot 1{,}05 = 21{,}00 \) kr.</li>
+                <li><strong>Indeks 2021 (pris 22,00 kr.):</strong> \( 22{,}00 = 20{,}00 \cdot (1 + r) \iff 1 + r = \frac{22{,}00}{20{,}00} = 1{,}10 \Rightarrow \text{Indeks} = 100 \cdot 1{,}10 = 110 \).</li>
+                <li><strong>Pris 2022 (indeks 145):</strong> \( 1 + r = \frac{145}{100} = 1{,}45 \Rightarrow S = 20{,}00 \cdot 1{,}45 = 29{,}00 \) kr.</li>
+                <li><strong>Indeks 2023 (pris 26,00 kr.):</strong> \( 26{,}00 = 20{,}00 \cdot (1 + r) \iff 1 + r = \frac{26{,}00}{20{,}00} = 1{,}30 \Rightarrow \text{Indeks} = 100 \cdot 1{,}30 = 130 \).</li>
+                <li><strong>Pris 2024 (indeks 138):</strong> \( 1 + r = \frac{138}{100} = 1{,}38 \Rightarrow S = 20{,}00 \cdot 1{,}38 = 27{,}60 \) kr.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Opgave 5: Sværest (Til de hurtige) - Både ukendte talværdier og indekstal, hvor basisværdien selv skal findes først! -->
+    <div class="card trap-card">
+        <span class="info-badge">Til de hurtige</span>
+        <span class="task-title task-trap">Opgave 5: Passagertal i Københavns Lufthavn (basisår 2019)</span>
+        <p>Tabellen viser passagertallet (i mio. passagerer) i Københavns Lufthavn fra 2019 til 2024 med <strong>2019 som basisår</strong>. Bemærk, at selve passagertallet i basisåret 2019 mangler!</p>
+        <p>Brug oplysningerne i tabellen og formlen \( S = B \cdot (1 + r) \) til at beregne alle de 5 manglende værdier (angiv passagertal med to decimaler og indekstal med én decimal).</p>
+
+        <div class="table-responsive">
+            <table class="prob-table">
+                <thead>
+                    <tr>
+                        <th>Årstal</th>
+                        <th>2019</th>
+                        <th>2020</th>
+                        <th>2021</th>
+                        <th>2022</th>
+                        <th>2023</th>
+                        <th>2024</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Passagerer (mio.)</th>
+                        <td><input type="number" id="q5-1" step="0.01" placeholder="Mio."></td>
+                        <td><input type="number" id="q5-2" step="0.01" placeholder="Mio."></td>
+                        <td>9,09</td>
+                        <td>22,12</td>
+                        <td><input type="number" id="q5-4" step="0.01" placeholder="Mio."></td>
+                        <td>29,99</td>
+                    </tr>
+                    <tr>
+                        <th>Indeks (2019 = 100)</th>
+                        <td><strong>100</strong></td>
+                        <td>25,0</td>
+                        <td>30,0</td>
+                        <td><input type="number" id="q5-3" step="0.1" placeholder="Indeks"></td>
+                        <td>88,0</td>
+                        <td><input type="number" id="q5-5" step="0.1" placeholder="Indeks"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-check trap-btn" onclick="checkTable('q5', [
+                {id: 'q5-1', val: 30.3, label: 'Passagerer 2019'},
+                {id: 'q5-2', val: 7.58, label: 'Passagerer 2020'},
+                {id: 'q5-3', val: 73.0, label: 'Indeks 2022'},
+                {id: 'q5-4', val: 26.66, label: 'Passagerer 2023'},
+                {id: 'q5-5', val: 99.0, label: 'Indeks 2024'}
+            ], 0.15)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box"><strong>Hint:</strong> Start med året <strong>2021</strong>, hvor du kender både passagertallet (\( S = 9{,}09 \) mio.) og indekstallet (\( 30{,}0 \)). Indekstallet \( 30{,}0 \) betyder, at \( 1 + r = \frac{30{,}0}{100} = 0{,}30 \). Brug \( 9{,}09 = B \cdot 0{,}30 \) til at finde begyndelsesværdien \( B \) i 2019 først!</div>
+        <div id="sol-q5" class="sol-box">
+            <strong>Løsning:</strong><br>
+            1. <strong>Find passagertallet \( B \) i basisåret 2019 ud fra 2021:</strong><br>
+            I 2021 er indekstallet \( 30{,}0 \), så \( 1 + r = \frac{30{,}0}{100} = 0{,}30 \) (et fald på \( 70\,\% \) under pandemien). Med \( S = 9{,}09 \) mio. får vi:
+            $$ 9{,}09 = B \cdot 0{,}30 \iff B = \frac{9{,}09}{0{,}30} = 30{,}30\text{ mio.} $$
+            2. <strong>Beregn de øvrige manglende værdier med \( B = 30{,}30 \):</strong>
+            <ul>
+                <li><strong>Passagerer 2020 (indeks 25,0):</strong> \( 1 + r = 0{,}25 \Rightarrow S = 30{,}30 \cdot 0{,}25 = 7{,}575 \approx 7{,}58 \) mio.</li>
+                <li><strong>Indeks 2022 (22,12 mio.):</strong> \( 22{,}12 = 30{,}30 \cdot (1 + r) \iff 1 + r = \frac{22{,}12}{30{,}30} \approx 0{,}730 \Rightarrow \text{Indeks} = 100 \cdot 0{,}730 = 73{,}0 \).</li>
+                <li><strong>Passagerer 2023 (indeks 88,0):</strong> \( 1 + r = 0{,}88 \Rightarrow S = 30{,}30 \cdot 0{,}88 = 26{,}664 \approx 26{,}66 \) mio.</li>
+                <li><strong>Indeks 2024 (29,99 mio.):</strong> \( 29{,}99 = 30{,}30 \cdot (1 + r) \iff 1 + r = \frac{29{,}99}{30{,}30} \approx 0{,}9898 \Rightarrow \text{Indeks} = 100 \cdot 0{,}9898 \approx 99{,}0 \).</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function toggleBox(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+        }
+
+        function checkTable(qId, fields, customTol) {
+            const feedbackEl = document.getElementById('feedback-' + qId);
+            const tol = customTol || 0.11;
+            let allFilled = true;
+            let wrongLabels = [];
+
+            for (const field of fields) {
+                const inputEl = document.getElementById(field.id);
+                const rawVal = inputEl.value.replace(',', '.').trim();
+                if (rawVal === '') {
+                    allFilled = false;
+                    continue;
+                }
+                const userVal = parseFloat(rawVal);
+                if (isNaN(userVal) || Math.abs(userVal - field.val) > tol) {
+                    wrongLabels.push(field.label);
+                }
+            }
+
+            if (!allFilled) {
+                feedbackEl.textContent = "Udfyld venligst alle de tomme felter i tabellen før du tjekker dit svar.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            if (wrongLabels.length === 0) {
+                feedbackEl.textContent = "Flot! Alle dine værdier i tabellen er helt rigtige.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Ikke helt rigtigt endnu. Tjek dine beregninger for: " + wrongLabels.join(", ") + ".";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+
+        function checkMC(radioName, feedbackId) {
+            const selected = document.querySelector('input[name="' + radioName + '"]:checked');
+            const feedbackEl = document.getElementById(feedbackId);
+
+            if (!selected) {
+                feedbackEl.textContent = "Vælg venligst et af udsagnene først.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            if (selected.value === "correct") {
+                feedbackEl.textContent = "Rigtigt! Du har aflæst udviklingen ud fra indekstallene korrekt.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Desværre ikke rigtigt. Sammenlign indekstallene med basisåret (indeks 100) ved hjælp af S = 100 * (1 + r).";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+    </script>
+</body>
+</html>
