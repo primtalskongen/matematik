@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gennemsnitlig procentvis vækst</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Gennemsnitlig procentvis vækst</h1>
+        <p>Beregn den gennemsnitlige vækstrate gennem \( n \) terminer med skiftende procentsatser</p>
+    </header>
+
+    <!-- Top card med formlen og eksempler -->
+    <div class="formula-box">
+        <h3>Gennemsnitlig procentvis vækst</h3>
+        <p>Hvis en størrelse gennem \( n \) terminer vokser med procentsatserne \( r_1, r_2, \dots, r_n \) (skrevet som decimaltal), er den gennemsnitlige procentvise vækst \( r_{\text{gennemsnit}} \) givet ved formlen:</p>
+        <p>$$ (r_{\text{gennemsnit}} + 1) = \sqrt[n]{(1 + r_1) \cdot (1 + r_2) \cdot \dots \cdot (1 + r_n)} $$</p>
+        <p>eller alternativt:</p>
+        <p>$$ r_{\text{gennemsnit}} = \sqrt[n]{(1 + r_1) \cdot (1 + r_2) \cdot \dots \cdot (1 + r_n)} - 1 $$</p>
+        <div class="formula-group">
+            <div><strong>\( n \) (Antal terminer):</strong> Antallet af perioder (f.eks. år eller måneder), hvor ændringerne finder sted.</div>
+            <div><strong>\( 1 + r_i \) (Fremskrivningsfaktorerne):</strong> Fremskrivningsfaktoren i hver enkelt termin (positiv \( r_i \) ved stigning, negativ \( r_i \) ved fald).</div>
+            <div><strong>\( r_{\text{gennemsnit}} \) (Gennemsnitlig vækstrate):</strong> Den faste procentvise ændring pr. termin (som decimaltal), der ville give præcis samme samlede udvikling som de skiftende procentsatser.</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1 (Tre års stigning)</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2 (Både stigning og fald)</button>
+        </div>
+
+        <div id="example-1" class="example-block">
+            <h4>Eksempel 1: Omsætningsvækst over 3 år</h4>
+            <p>En virksomheds omsætning vokser med \( 5\,\% \) det første år, \( 8\,\% \) det andet år og \( 11\,\% \) det tredje år. Hvad er den gennemsnitlige årlige procentvise vækst?</p>
+            <p>Vi har \( n = 3 \) og fremskrivningsfaktorerne \( 1 + r_1 = 1{,}05 \), \( 1 + r_2 = 1{,}08 \) og \( 1 + r_3 = 1{,}11 \):</p>
+            <p>$$ r_{\text{gennemsnit}} = \sqrt[3]{1{,}05 \cdot 1{,}08 \cdot 1{,}11} - 1 = \sqrt[3]{1{,}25874} - 1 \approx 1{,}0797 - 1 = 0{,}0797 $$</p>
+            <p>Den gennemsnitlige årlige vækst er altså ca. <strong>\( 7{,}97\,\% \)</strong>.</p>
+        </div>
+
+        <div id="example-2" class="example-block">
+            <h4>Eksempel 2: Investering med svingende afkast</h4>
+            <p>En investering giver det første år et afkast på \( +15\,\% \), men falder året efter med \( -6\,\% \). Hvad er den gennemsnitlige årlige procentvise vækst over de \( 2 \) år?</p>
+            <p>Vi har \( n = 2 \), \( 1 + r_1 = 1 + 0{,}15 = 1{,}15 \) og \( 1 + r_2 = 1 + (-0{,}06) = 0{,}94 \):</p>
+            <p>$$ r_{\text{gennemsnit}} = \sqrt[2]{1{,}15 \cdot 0{,}94} - 1 = \sqrt{1{,}081} - 1 \approx 1{,}0397 - 1 = 0{,}0397 $$</p>
+            <p>Den gennemsnitlige årlige vækst er altså ca. <strong>\( 3{,}97\,\% \)</strong>.</p>
+        </div>
+    </div>
+
+    <!-- Opgave 1 -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Lønudvikling over 3 år</span>
+        <p>En medarbejder får en årlig lønstigning på \( 4\,\% \) det første år, \( 7\,\% \) det andet år og \( 10\,\% \) det tredje år.</p>
+        <p>Hvad er den gennemsnitlige årlige procentvise lønstigning i perioden? (Angiv svaret i procent med to decimaler, f.eks. 6.50 for \( 6{,}50\,\% \))</p>
+        <div class="input-section">
+            <label for="q1">Gennemsnitlig vækst (%): </label>
+            <input type="number" id="q1" step="0.01" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q1', 6.97)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box"><strong>Hint:</strong> Her er \( n = 3 \), og de tre fremskrivningsfaktorer er \( 1{,}04 \), \( 1{,}07 \) og \( 1{,}10 \). Brug formlen \( r_{\text{gennemsnit}} = \sqrt[3]{1{,}04 \cdot 1{,}07 \cdot 1{,}10} - 1 \) og gang resultatet med \( 100 \).</div>
+        <div id="sol-q1" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi indsætter \( n = 3 \) samt \( r_1 = 0{,}04 \), \( r_2 = 0{,}07 \) og \( r_3 = 0{,}10 \) i formlen:<br>
+            $$ r_{\text{gennemsnit}} = \sqrt[3]{(1 + 0{,}04) \cdot (1 + 0{,}07) \cdot (1 + 0{,}10)} - 1 $$
+            $$ r_{\text{gennemsnit}} = \sqrt[3]{1{,}04 \cdot 1{,}07 \cdot 1{,}10} - 1 = \sqrt[3]{1{,}22408} - 1 \approx 1{,}0697 - 1 = 0{,}0697 $$
+            Den gennemsnitlige årlige lønstigning er altså \( 6{,}97\,\% \).
+        </div>
+    </div>
+
+    <!-- Opgave 2 -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Afkast på en aktieportefølje</span>
+        <p>En aktieportefølje har gennem \( 4 \) år haft følgende årlige procentvise ændringer: \( +12\,\% \) i år 1, \( -5\,\% \) i år 2, \( +8\,\% \) i år 3 og \( -2\,\% \) i år 4.</p>
+        <p>Hvad har den gennemsnitlige årlige procentvise vækst været over de \( 4 \) år? (Angiv svaret i procent med to decimaler)</p>
+        <div class="input-section">
+            <label for="q2">Gennemsnitlig årlig vækst (%): </label>
+            <input type="number" id="q2" step="0.01" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', 3.01)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box"><strong>Hint:</strong> Husk at negative vækstrater giver fremskrivningsfaktorer under \( 1 \): for \( -5\,\% \) er \( 1 + r_2 = 0{,}95 \), og for \( -2\,\% \) er \( 1 + r_4 = 0{,}98 \). Tag derefter den \( 4 \)-de rod af produktet.</div>
+        <div id="sol-q2" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( n = 4 \) og fremskrivningsfaktorerne \( 1{,}12 \), \( 0{,}95 \), \( 1{,}08 \) og \( 0{,}98 \):<br>
+            $$ r_{\text{gennemsnit}} = \sqrt[4]{1{,}12 \cdot 0{,}95 \cdot 1{,}08 \cdot 0{,}98} - 1 $$
+            $$ r_{\text{gennemsnit}} = \sqrt[4]{1{,}1261376} - 1 \approx 1{,}0301 - 1 = 0{,}0301 $$
+            Den gennemsnitlige årlige vækst er \( 3{,}01\,\% \).
+        </div>
+    </div>
+
+    <!-- Opgave 3 -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Samlet tilbagegang i energiforbrug</span>
+        <p>En fabrik arbejder på at sænke sit energiforbrug over \( 3 \) år. Det første år falder forbruget med \( 10\,\% \), det andet år falder det med \( 15\,\% \), men det tredje år stiger forbruget med \( 5\,\% \).</p>
+        <p>Hvad er den gennemsnitlige årlige procentvise vækst \( r_{\text{gennemsnit}} \)? (Angiv svaret med fortegn i procent med to decimaler, f.eks. -5.20)</p>
+        <div class="input-section">
+            <label for="q3">Gennemsnitlig vækst (%): </label>
+            <input type="number" id="q3" step="0.01" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q3', -7.04)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box"><strong>Hint:</strong> De tre fremskrivningsfaktorer er \( 0{,}90 \), \( 0{,}85 \) og \( 1{,}05 \). Når du tager kubikroden og trækker \( 1 \) fra, får du et negativt tal, fordi forbruget i gennemsnit er faldet.</div>
+        <div id="sol-q3" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( n = 3 \) og \( r_1 = -0{,}10 \), \( r_2 = -0{,}15 \), \( r_3 = 0{,}05 \):<br>
+            $$ r_{\text{gennemsnit}} = \sqrt[3]{0{,}90 \cdot 0{,}85 \cdot 1{,}05} - 1 = \sqrt[3]{0{,}80325} - 1 \approx 0{,}9296 - 1 = -0{,}0704 $$
+            Den gennemsnitlige årlige procentvise vækst er \( -7{,}04\,\% \) (et gennemsnitligt fald på \( 7{,}04\,\% \) pr. år).
+        </div>
+    </div>
+
+    <!-- Opgave 4: Forståelsesopgave (multiple choice uden "Forståelsesopgave" i overskriften) -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Hvorfor man ikke bare kan tage det almindelige gennemsnit</span>
+        <p>En vare stiger først i pris med \( 20\,\% \) det ene år og falder derefter med \( 20\,\% \) det næste år (\( r_1 = 0{,}20 \) og \( r_2 = -0{,}20 \)).</p>
+        <p>Hvilket udsagn om den gennemsnitlige årlige procentvise vækst \( r_{\text{gennemsnit}} \) er korrekt?</p>
+        <div class="input-section">
+            <label class="mc-option"><input type="radio" name="mc4" value="wrong1"> Den gennemsnitlige vækst er \( 0\,\% \), fordi \( \frac{20\,\% + (-20\,\%)}{2} = 0\,\% \).</label>
+            <label class="mc-option"><input type="radio" name="mc4" value="correct"> Den gennemsnitlige vækst er negativ (ca. \( -2{,}02\,\% \)), fordi \( \sqrt[2]{1{,}20 \cdot 0{,}80} - 1 = \sqrt{0{,}96} - 1 \approx -0{,}0202 \).</label>
+            <label class="mc-option"><input type="radio" name="mc4" value="wrong2"> Den gennemsnitlige vækst er positiv (ca. \( +2{,}02\,\% \)), fordi man først stiger med \( 20\,\% \).</label>
+            <label class="mc-option"><input type="radio" name="mc4" value="wrong3"> Formlen kan ikke bruges, når den ene procentsats er positiv og den anden er negativ.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkMC('mc4', 'feedback-q4')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box"><strong>Hint:</strong> Indsæt \( n = 2 \), \( 1 + r_1 = 1{,}20 \) og \( 1 + r_2 = 0{,}80 \) i formlen \( r_{\text{gennemsnit}} = \sqrt[2]{(1 + r_1) \cdot (1 + r_2)} - 1 \).</div>
+        <div id="sol-q4" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Indsætter vi i formlen for gennemsnitlig procentvis vækst med \( n = 2 \), får vi:
+            $$ r_{\text{gennemsnit}} = \sqrt[2]{1{,}20 \cdot 0{,}80} - 1 = \sqrt{0{,}96} - 1 \approx 0{,}9798 - 1 = -0{,}0202 $$
+            Det svarer til ca. \( -2{,}02\,\% \) pr. år. Man kan altså ikke lægge procentsatserne sammen og dividere med \( 2 \), fordi faldet på \( 20\,\% \) tages af det større beløb efter stigningen. Det andet udsagn er korrekt.
+        </div>
+    </div>
+
+    <!-- Opgave 5: Sidste mere krævende opgave -->
+    <div class="card trap-card">
+        <span class="info-badge">Til de hurtige</span>
+        <span class="task-title task-trap">Opgave 5: Find den manglende vækstrate i det 4. år</span>
+        <p>En virksomhed har over \( 4 \) år haft en gennemsnitlig årlig procentvis vækst på præcis \( r_{\text{gennemsnit}} = 5\,\% \). I de første tre år var vækstraterne \( r_1 = +6\,\% \), \( r_2 = -4\,\% \) og \( r_3 = +9\,\% \).</p>
+        <p>Hvad var den procentvise vækst \( r_4 \) i det fjerde år? (Angiv svaret i procent med to decimaler)</p>
+        <div class="input-section">
+            <label for="q5">Vækstrate i 4. år \( r_4 \) (%): </label>
+            <input type="number" id="q5" step="0.01" placeholder="Svar i %...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check trap-btn" onclick="checkAnswer('q5', 9.59)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box"><strong>Hint:</strong> Brug den første udgave af formlen: \( (r_{\text{gennemsnit}} + 1) = \sqrt[4]{(1 + r_1) \cdot (1 + r_2) \cdot (1 + r_3) \cdot (1 + r_4)} \). Opløft begge sider i \( 4 \). potens, så du får \( 1{,}05^4 = 1{,}06 \cdot 0{,}96 \cdot 1{,}09 \cdot (1 + r_4) \), og isolér \( r_4 \).</div>
+        <div id="sol-q5" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi bruger formlen \( (r_{\text{gennemsnit}} + 1) = \sqrt[4]{(1 + r_1) \cdot (1 + r_2) \cdot (1 + r_3) \cdot (1 + r_4)} \):<br>
+            $$ 1{,}05 = \sqrt[4]{1{,}06 \cdot 0{,}96 \cdot 1{,}09 \cdot (1 + r_4)} $$
+            Opløfter vi begge sider i \( 4 \). potens, får vi:
+            $$ 1{,}05^4 = 1{,}06 \cdot 0{,}96 \cdot 1{,}09 \cdot (1 + r_4) $$
+            $$ 1{,}21550625 = 1{,}109184 \cdot (1 + r_4) $$
+            $$ 1 + r_4 = \frac{1{,}21550625}{1{,}109184} \approx 1{,}095856 $$
+            Heraf får vi \( r_4 \approx 0{,}0959 \), hvilket svarer til \( 9{,}59\,\% \) i det fjerde år.
+        </div>
+    </div>
+
+    <script>
+        function toggleBox(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+        }
+
+        function checkAnswer(id, correctVal) {
+            const inputEl = document.getElementById(id);
+            const feedbackEl = document.getElementById('feedback-' + id);
+            const rawVal = inputEl.value.replace(',', '.');
+            const userVal = parseFloat(rawVal);
+
+            if (isNaN(userVal)) {
+                feedbackEl.textContent = "Indtast venligst et tal før du tjekker dit svar.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            if (Math.abs(userVal - correctVal) <= 0.02) {
+                feedbackEl.textContent = "Flot! Dit svar er helt rigtigt.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Ikke helt rigtigt endnu. Prøv igen eller brug et hint!";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+
+        function checkMC(radioName, feedbackId) {
+            const selected = document.querySelector('input[name="' + radioName + '"]:checked');
+            const feedbackEl = document.getElementById(feedbackId);
+
+            if (!selected) {
+                feedbackEl.textContent = "Vælg venligst et af udsagnene først.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            if (selected.value === "correct") {
+                feedbackEl.textContent = "Rigtigt! Du har forstået, hvordan den geometriske middelværdi fungerer i formlen.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Desværre ikke rigtigt. Prøv at indsætte tallene i formlen for gennemsnitlig procentvis vækst.";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+    </script>
+</body>
+</html>
