@@ -1,4 +1,4 @@
-# Primtalskongens træningsopgaver
+# Træningsopgaver
 
 ## Procent- og rentesregning
 
