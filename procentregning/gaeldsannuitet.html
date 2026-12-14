@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gældsannuitet</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Gældsannuitet</h1>
+        <p>Beregn gæld \( G \), fast terminsydelse \( y \) og antal terminer \( n \)</p>
+    </header>
+
+    <!-- Top card med formlen og eksempler -->
+    <div class="formula-box">
+        <h3>Formel for gældsannuitet</h3>
+        <p>En gæld af størrelsen \( G \) står til en fast rente på \( r \). Gælden betales tilbage i løbet af \( n \) terminer med en fast terminsydelse på \( y \) kroner. Sammenhængen mellem de fire størrelser kan udtrykkes ved formlerne:</p>
+        <p>$$ G = y \cdot \frac{1 - (1 + r)^{-n}}{r} \qquad \qquad y = G \cdot \frac{r}{1 - (1 + r)^{-n}} \qquad \qquad n = -\frac{\log\left(1 - \frac{G \cdot r}{y}\right)}{\log(1 + r)} $$</p>
+        <div class="formula-group">
+            <div><strong>\( G \) (Gæld / hovedstol):</strong> Det beløb, der lånes ved start (nutidsværdien af lånet).</div>
+            <div><strong>\( y \) (Terminsydelse):</strong> Det faste beløb i kroner, der betales i hver termin (dækker både rente og afdrag).</div>
+            <div><strong>\( r \) (Terminsrente):</strong> Renten pr. termin skrevet som decimaltal (skal passe til terminens længde, f.eks. måned eller kvartal).</div>
+            <div><strong>\( n \) (Antal terminer):</strong> Det samlede antal ydelser, lånet tilbagebetales over.</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1 (Beregn terminsydelse \( y \))</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2 (Beregn antal terminer \( n \))</button>
+        </div>
+
+        <div id="example-1" class="example-block">
+            <h4>Eksempel 1: Find den månedlige ydelse \( y \)</h4>
+            <p>Du optager et lån på \( G = 60\,000 \) kr. med en månedlig rente på \( 0{,}5\,\% \) (\( r = 0{,}005 \)). Lånet skal betales tilbage over \( n = 36 \) måneder. Hvor stor er den månedlige terminsydelse \( y \)?</p>
+            <p>$$ y = 60\,000 \cdot \frac{0{,}005}{1 - (1 + 0{,}005)^{-36}} = 60\,000 \cdot \frac{0{,}005}{1 - 1{,}005^{-36}} \approx 1\,825{,}32 $$</p>
+            <p>Den faste månedlige terminsydelse er altså ca. <strong>\( 1\,825{,}32 \) kr.</strong></p>
+        </div>
+
+        <div id="example-2" class="example-block">
+            <h4>Eksempel 2: Find antal terminer \( n \)</h4>
+            <p>En gæld på \( G = 50\,000 \) kr. står til en månedlig rente på \( 0{,}8\,\% \) (\( r = 0{,}008 \)) og afdrages med \( y = 1\,800 \) kr. om måneden. Hvor mange terminer \( n \) tager det at betale gælden ud?</p>
+            <p>$$ n = -\frac{\log\left(1 - \frac{50\,000 \cdot 0{,}008}{1\,800}\right)}{\log(1 + 0{,}008)} = -\frac{\log\left(1 - \frac{400}{1\,800}\right)}{\log(1{,}008)} \approx 31{,}53 $$</p>
+            <p>Det tager altså ca. <strong>\( 31{,}53 \) terminer</strong> (dvs. \( 31 \) fulde ydelser og en mindre restydelse i den \( 32 \). måned).</p>
+        </div>
+    </div>
+
+    <!-- Opgave 1: Find y -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Månedlig ydelse på et billån</span>
+        <p>En familie optager et billån på \( G = 120\,000 \) kr. til en fast månedlig rente på \( 0{,}5\,\% \) (\( r = 0{,}005 \)). Lånet tilbagebetales som et annuitetslån over \( n = 60 \) måneder (5 år).</p>
+        <p>Hvor stor bliver den faste månedlige terminsydelse \( y \) i kroner? (Angiv svaret med to decimaler)</p>
+        <div class="input-section">
+            <label for="q1">Terminsydelse \( y \) (kr.): </label>
+            <input type="number" id="q1" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q1', 2319.94)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box"><strong>Hint:</strong> Brug formlen \( y = G \cdot \frac{r}{1 - (1 + r)^{-n}} \) med \( G = 120\,000 \), \( r = 0{,}005 \) og \( n = 60 \). Husk minustegnet i eksponenten \( -60 \).</div>
+        <div id="sol-q1" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi indsætter \( G = 120\,000 \), \( r = 0{,}005 \) og \( n = 60 \) i formlen for \( y \):<br>
+            $$ y = 120\,000 \cdot \frac{0{,}005}{1 - (1 + 0{,}005)^{-60}} = 120\,000 \cdot \frac{0{,}005}{1 - 1{,}005^{-60}} \approx 2\,319{,}94 $$
+            Den faste månedlige terminsydelse er \( 2\,319{,}94 \) kr.
+        </div>
+    </div>
+
+    <!-- Opgave 2: Find y (kvartalsvis) -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Kvartalsvis ydelse på et lån</span>
+        <p>En iværksætter låner \( G = 45\,000 \) kr. til nyt udstyr. Lånet har en kvartalsrente på \( 2\,\% \) (\( r = 0{,}02 \)) og afvikles over \( n = 16 \) kvartaler (4 år).</p>
+        <p>Hvad er den kvartalsvise terminsydelse \( y \) i kroner? (Angiv svaret med to decimaler)</p>
+        <div class="input-section">
+            <label for="q2">Terminsydelse \( y \) (kr.): </label>
+            <input type="number" id="q2" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', 3314.26)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box"><strong>Hint:</strong> Indsæt \( G = 45\,000 \), \( r = 0{,}02 \) og \( n = 16 \) i formlen \( y = G \cdot \frac{r}{1 - (1 + r)^{-n}} \).</div>
+        <div id="sol-q2" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( G = 45\,000 \), \( r = 0{,}02 \) og \( n = 16 \):<br>
+            $$ y = 45\,000 \cdot \frac{0{,}02}{1 - (1 + 0{,}02)^{-16}} = 45\,000 \cdot \frac{0{,}02}{1 - 1{,}02^{-16}} \approx 3\,314{,}26 $$
+            Terminsydelsen er \( 3\,314{,}26 \) kr. pr. kvartal.
+        </div>
+    </div>
+
+    <!-- Opgave 3: Find G -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Hvor stort et beløb kan der lånes?</span>
+        <p>En studerende har luft i budgettet til at betale en fast månedlig ydelse på \( y = 3\,200 \) kr. i \( n = 48 \) måneder (4 år). Banken tilbyder en månedlig rente på \( 0{,}4\,\% \) (\( r = 0{,}004 \)).</p>
+        <p>Hvor stort et lån \( G \) kan den studerende højst optage? (Angiv svaret i kroner med to decimaler)</p>
+        <div class="input-section">
+            <label for="q3">Lånets størrelse \( G \) (kr.): </label>
+            <input type="number" id="q3" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q3', 139501.60)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box"><strong>Hint:</strong> Nu er gælden \( G \) ukendt. Brug formlen \( G = y \cdot \frac{1 - (1 + r)^{-n}}{r} \) med \( y = 3\,200 \), \( r = 0{,}004 \) og \( n = 48 \).</div>
+        <div id="sol-q3" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi indsætter \( y = 3\,200 \), \( r = 0{,}004 \) og \( n = 48 \) i formlen for \( G \):<br>
+            $$ G = 3\,200 \cdot \frac{1 - (1 + 0{,}004)^{-48}}{0{,}004} = 3\,200 \cdot \frac{1 - 1{,}004^{-48}}{0{,}004} \approx 139\,501{,}60 $$
+            Der kan altså lånes \( 139\,501{,}60 \) kr.
+        </div>
+    </div>
+
+    <!-- Opgave 4: Find G (årlige terminer) -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Hovedstolen på et realkreditlån</span>
+        <p>Et annuitetslån afdrages med en fast årlig terminsydelse på \( y = 18\,500 \) kr. i \( n = 15 \) år til en årlig rente på \( 4{,}5\,\% \) (\( r = 0{,}045 \)).</p>
+        <p>Hvor stor var gælden \( G \) ved lånets start? (Angiv svaret i kroner med to decimaler)</p>
+        <div class="input-section">
+            <label for="q4">Startgæld \( G \) (kr.): </label>
+            <input type="number" id="q4" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q4', 198681.60)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box"><strong>Hint:</strong> Brug formlen \( G = y \cdot \frac{1 - (1 + r)^{-n}}{r} \) med \( y = 18\,500 \), \( r = 0{,}045 \) og \( n = 15 \).</div>
+        <div id="sol-q4" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi kender \( y = 18\,500 \), \( r = 0{,}045 \) og \( n = 15 \):<br>
+            $$ G = 18\,500 \cdot \frac{1 - (1 + 0{,}045)^{-15}}{0{,}045} = 18\,500 \cdot \frac{1 - 1{,}045^{-15}}{0{,}045} \approx 198\,681{,}60 $$
+            Startgælden var \( 198\,681{,}60 \) kr.
+        </div>
+    </div>
+
+    <!-- Opgave 5: Find n -->
+    <div class="card">
+        <span class="task-title">Opgave 5: Løbetid på et lån</span>
+        <p>En gæld på \( G = 80\,000 \) kr. har en månedlig rente på \( 0{,}6\,\% \) (\( r = 0{,}006 \)) og betales tilbage med en fast månedlig terminsydelse på \( y = 2\,500 \) kr.</p>
+        <p>Hvor mange terminer \( n \) tager det at betale lånet tilbage? (Angiv svaret med to decimaler, f.eks. 34.25)</p>
+        <div class="input-section">
+            <label for="q5">Antal terminer \( n \): </label>
+            <input type="number" id="q5" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q5', 35.64)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box"><strong>Hint:</strong> Brug formlen \( n = -\frac{\log\left(1 - \frac{G \cdot r}{y}\right)}{\log(1 + r)} \) med \( G = 80\,000 \), \( r = 0{,}006 \) og \( y = 2\,500 \). Husk minustegnet foran brøken.</div>
+        <div id="sol-q5" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi indsætter \( G = 80\,000 \), \( r = 0{,}006 \) og \( y = 2\,500 \) i formlen for \( n \):<br>
+            $$ n = -\frac{\log\left(1 - \frac{80\,000 \cdot 0{,}006}{2\,500}\right)}{\log(1 + 0{,}006)} = -\frac{\log\left(1 - \frac{480}{2\,500}\right)}{\log(1{,}006)} = -\frac{\log(0{,}808)}{\log(1{,}006)} \approx 35{,}64 $$
+            Det tager \( 35{,}64 \) terminer (måneder) at betale gælden tilbage.
+        </div>
+    </div>
+
+    <!-- Opgave 6: Find n (årlige terminer) -->
+    <div class="card">
+        <span class="task-title">Opgave 6: Afvikling af virksomhedslån</span>
+        <p>En virksomhed har en gæld på \( G = 250\,000 \) kr. til en fast årlig rente på \( 5\,\% \) (\( r = 0{,}05 \)) og betaler en årlig ydelse på \( y = 28\,000 \) kr.</p>
+        <p>Hvor mange år \( n \) går der, før gælden er afviklet? (Angiv svaret med to decimaler)</p>
+        <div class="input-section">
+            <label for="q6">Antal år \( n \): </label>
+            <input type="number" id="q6" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q6', 12.12)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q6')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q6')">Løsning</button>
+        </div>
+        <div id="feedback-q6" class="feedback"></div>
+        <div id="hint-q6" class="hint-box"><strong>Hint:</strong> Beregn først \( \frac{G \cdot r}{y} = \frac{250\,000 \cdot 0{,}05}{28\,000} \), og indsæt i \( n = -\frac{\log\left(1 - \frac{G \cdot r}{y}\right)}{\log(1 + r)} \).</div>
+        <div id="sol-q6" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Vi har \( G = 250\,000 \), \( r = 0{,}05 \) og \( y = 28\,000 \):<br>
+            $$ n = -\frac{\log\left(1 - \frac{250\,000 \cdot 0{,}05}{28\,000}\right)}{\log(1 + 0{,}05)} = -\frac{\log\left(1 - \frac{12\,500}{28\,000}\right)}{\log(1{,}05)} \approx 12{,}12 $$
+            Det tager \( 12{,}12 \) år at afvikle gælden.
+        </div>
+    </div>
+
+    <!-- Opgave 7: Find y og derefter samlede renteomkostninger -->
+    <div class="card">
+        <span class="task-title">Opgave 7: Samlede renteomkostninger på et lån</span>
+        <p>Du låner \( G = 150\,000 \) kr. med en kvartalsrente på \( 1{,}5\,\% \) (\( r = 0{,}015 \)) over \( n = 20 \) kvartaler (5 år).</p>
+        <p>Hvor meget betaler du i alt i <strong>renter</strong> over hele lånets løbetid? (Find først terminsydelsen \( y \), og træk derefter selve lånet \( G \) fra den samlede tilbagebetaling \( n \cdot y \)).</p>
+        <div class="input-section">
+            <label for="q7">Samlede renter (kr.): </label>
+            <input type="number" id="q7" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q7', 24737.21)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q7')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q7')">Løsning</button>
+        </div>
+        <div id="feedback-q7" class="feedback"></div>
+        <div id="hint-q7" class="hint-box"><strong>Hint:</strong> Beregn først \( y = 150\,000 \cdot \frac{0{,}015}{1 - 1{,}015^{-20}} \). Gang derefter \( y \) med \( 20 \) for at finde det samlede beløb, du betaler tilbage, og træk \( 150\,000 \) kr. fra.</div>
+        <div id="sol-q7" class="sol-box">
+            <strong>Løsning:</strong><br>
+            1. Vi beregner først terminsydelsen \( y \):
+            $$ y = 150\,000 \cdot \frac{0{,}015}{1 - 1{,}015^{-20}} \approx 8\,736{,}86\text{ kr.} $$
+            2. I alt betales \( 20 \cdot 8\,736{,}8607 \approx 174\,737{,}21 \) kr. tilbage.<br>
+            3. De samlede renteomkostninger er forskellen mellem tilbagebetalingen og lånet:
+            $$ \text{Samlede renter} = 174\,737{,}21 - 150\,000 = 24\,737{,}21\text{ kr.} $$
+        </div>
+    </div>
+
+    <!-- Opgave 8: Forståelsesopgave 1 (multiple choice) -->
+    <div class="card">
+        <span class="task-title">Opgave 8: Hvornår kan gælden overhovedet betales tilbage?</span>
+        <p>En gæld på \( G = 200\,000 \) kr. står til en månedlig rente på \( 0{,}5\,\% \) (\( r = 0{,}005 \)).</p>
+        <p>Hvad sker der, hvis låntageren kun betaler en fast månedlig terminsydelse på \( y = 1\,000 \) kr.?</p>
+        <div class="input-section">
+            <label class="mc-option"><input type="radio" name="mc8" value="wrong1"> Gælden er betalt ud efter præcis \( 200 \) måneder, fordi \( \frac{200\,000}{1\,000} = 200 \).</label>
+            <label class="mc-option"><input type="radio" name="mc8" value="correct"> Gælden bliver aldrig mindre, fordi \( G \cdot r = 1\,000 \) kr. svarer til renten i hver termin, så der afdrages \( 0 \) kr. (og \( 1 - \frac{G \cdot r}{y} = 0 \) i formlen for \( n \)).</label>
+            <label class="mc-option"><input type="radio" name="mc8" value="wrong2"> Gælden vokser hurtigt, fordi \( 1\,000 \) kr. er mindre end den månedlige rente.</label>
+            <label class="mc-option"><input type="radio" name="mc8" value="wrong3"> Gælden er betalt ud efter ca. \( 231 \) måneder.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkMC('mc8', 'feedback-q8')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q8')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q8')">Løsning</button>
+        </div>
+        <div id="feedback-q8" class="feedback"></div>
+        <div id="hint-q8" class="hint-box"><strong>Hint:</strong> Beregn hvor meget rente der løber på gælden i den første måned: \( G \cdot r = 200\,000 \cdot 0{,}005 \), og sammenlign med ydelsen \( y = 1\,000 \) kr.</div>
+        <div id="sol-q8" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Renten i første termin er \( G \cdot r = 200\,000 \cdot 0{,}005 = 1\,000 \) kr. Da ydelsen også er \( y = 1\,000 \) kr., går hele ydelsen til at betale renter, og afdraget er \( 0 \) kr. I formlen for \( n \) får man \( \log(1 - 1) = \log(0) \), som ikke er defineret, fordi gælden aldrig bliver afviklet. Det andet udsagn er korrekt.
+        </div>
+    </div>
+
+    <!-- Opgave 9: Forståelsesopgave 2 (multiple choice) -->
+    <div class="card">
+        <span class="task-title">Opgave 9: Fordeling mellem rente og afdrag i et annuitetslån</span>
+        <p>I et gældsannuitetslån er terminsydelsen \( y \) den samme i hver eneste termin gennem hele lånets løbetid.</p>
+        <p>Hvordan udvikler rente- og afdragsdelen af den faste ydelse \( y \) sig fra termin til termin?</p>
+        <div class="input-section">
+            <label class="mc-option"><input type="radio" name="mc9" value="wrong1"> Både rentedelen og afdragsdelen er helt ens i alle terminer.</label>
+            <label class="mc-option"><input type="radio" name="mc9" value="wrong2"> Rentedelen stiger for hver termin, mens afdragsdelen falder.</label>
+            <label class="mc-option"><input type="radio" name="mc9" value="correct"> Rentedelen falder for hver termin (fordi restgælden bliver mindre), mens afdragsdelen stiger tilsvarende.</label>
+            <label class="mc-option"><input type="radio" name="mc9" value="wrong3"> I første halvdel af løbetiden betales kun renter, og i anden halvdel betales kun afdrag.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkMC('mc9', 'feedback-q9')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q9')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q9')">Løsning</button>
+        </div>
+        <div id="feedback-q9" class="feedback"></div>
+        <div id="hint-q9" class="hint-box"><strong>Hint:</strong> Efter hver betaling falder restgælden. Da renten i næste termin beregnes som en procentdel \( r \) af den aktuelle restgæld, hvad sker der så med rentebeløbet, når \( y = \text{rente} + \text{afdrag} \) er konstant?</div>
+        <div id="sol-q9" class="sol-box">
+            <strong>Løsning:</strong><br>
+            Når restgælden falder efter hver termin, bliver renten (som er \( r \) gange restgælden) mindre i næste termin. Da den samlede terminsydelse \( y \) er konstant, bliver en stadig større del af ydelsen brugt til afdrag. Det tredje udsagn er derfor korrekt.
+        </div>
+    </div>
+
+    <!-- Opgave 10: Sidste mere krævende opgave -->
+    <div class="card trap-card">
+        <span class="info-badge">Til de hurtige</span>
+        <span class="task-title task-trap">Opgave 10: Restgæld efter 3 år</span>
+        <p>En boligejer optager et annuitetslån på \( G = 300\,000 \) kr. med en fast månedlig rente på \( 0{,}5\,\% \) (\( r = 0{,}005 \)) og en løbetid på \( n = 120 \) måneder (10 år).</p>
+        <p>Lige efter den \( 36 \). terminsydelse (efter 3 år) ønsker boligejeren at indfri hele resten af lånet på én gang. Hvor stor er <strong>restgælden</strong> på dette tidspunkt? (Angiv svaret i kroner med to decimaler)</p>
+        <div class="input-section">
+            <label for="q10">Restgæld efter 36 terminer (kr.): </label>
+            <input type="number" id="q10" step="0.01" placeholder="Svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check trap-btn" onclick="checkAnswer('q10', 227990.73)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q10')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q10')">Løsning</button>
+        </div>
+        <div id="feedback-q10" class="feedback"></div>
+        <div id="hint-q10" class="hint-box"><strong>Hint:</strong> Beregn først den faste månedlige terminsydelse \( y \) for hele lånet (\( n = 120 \)). Restgælden efter \( 36 \) terminer svarer til den gæld \( G_{\text{rest}} \), som de resterende \( 120 - 36 = 84 \) ydelser kan afdrage! Brug derfor formlen \( G_{\text{rest}} = y \cdot \frac{1 - (1 + r)^{-84}}{r} \).</div>
+        <div id="sol-q10" class="sol-box">
+            <strong>Løsning:</strong><br>
+            1. Først finder vi den faste månedlige terminsydelse \( y \) over de \( 120 \) måneder:
+            $$ y = 300\,000 \cdot \frac{0{,}005}{1 - 1{,}005^{-120}} \approx 3\,330{,}615\text{ kr.} $$
+            2. Efter \( 36 \) terminer mangler der \( 120 - 36 = 84 \) ydelser. Restgælden er nutidsværdien af disse \( 84 \) resterende ydelser:
+            $$ G_{\text{rest}} = 3\,330{,}615 \cdot \frac{1 - 1{,}005^{-84}}{0{,}005} \approx 227\,990{,}73\text{ kr.} $$
+            Restgælden efter 3 år er altså \( 227\,990{,}73 \) kr.
+        </div>
+    </div>
+
+    <script>
+        function toggleBox(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+        }
+
+        function checkAnswer(id, correctVal) {
+            const inputEl = document.getElementById(id);
+            const feedbackEl = document.getElementById('feedback-' + id);
+            const rawVal = inputEl.value.replace(',', '.');
+            const userVal = parseFloat(rawVal);
+
+            if (isNaN(userVal)) {
+                feedbackEl.textContent = "Indtast venligst et tal før du tjekker dit svar.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            const tolerance = correctVal >= 10000 ? 1.0 : 0.05;
+
+            if (Math.abs(userVal - correctVal) <= tolerance) {
+                feedbackEl.textContent = "Flot! Dit svar er helt rigtigt.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Ikke helt rigtigt endnu. Prøv igen eller brug et hint!";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+
+        function checkMC(radioName, feedbackId) {
+            const selected = document.querySelector('input[name="' + radioName + '"]:checked');
+            const feedbackEl = document.getElementById(feedbackId);
+
+            if (!selected) {
+                feedbackEl.textContent = "Vælg venligst et af udsagnene først.";
+                feedbackEl.className = "feedback incorrect";
+                return;
+            }
+
+            if (selected.value === "correct") {
+                feedbackEl.textContent = "Rigtigt! Du har styr på mekanismerne i et gældsannuitetslån.";
+                feedbackEl.className = "feedback correct";
+            } else {
+                feedbackEl.textContent = "Desværre ikke rigtigt. Tænk over, hvordan rente og afdrag forholder sig til restgælden i hver termin.";
+                feedbackEl.className = "feedback incorrect";
+            }
+        }
+    </script>
+</body>
+</html>
