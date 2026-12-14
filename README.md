@@ -8,4 +8,4 @@
 * [Renteformlen (Formel 3)](https://primtalskongen.github.io/matematik/procentregning/renteformlen.html)
 * [Gennemsnitlig procentvis vækst](https://primtalskongen.github.io/matematik/procentregning/gennemsnitlig_procentvis_vaekst.html)
 * [Periodeændringer](https://primtalskongen.github.io/matematik/procentregning/periodeaendringer_renter.html)
-* [Gældsannuitet](https://primtalskongen.github.io/matematik/procentregning/gaeldsannuitet.html)
+* [Gældsannuitet](https://primtalskongen.github.io/matematik/procentregning/gaeldsannuitet.html) (Supplerende stof)
