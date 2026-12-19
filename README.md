@@ -1,5 +1,3 @@
-# Kompendier
-
 # Træningsopgaver
 
 ## Procent- og rentesregning
