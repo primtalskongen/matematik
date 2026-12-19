@@ -11,3 +11,7 @@
 * [Gældsannuitet](https://primtalskongen.github.io/matematik/procentregning/gaeldsannuitet.html) (Supplerende stof)
 
 # Undervisningsmaterialer
+
+##2026SMA
+
+* [Lineære funktioner (grundforløbet)](https://primtalskongen.github.io.matematik/2026sMA/Libeære funktioner - version 1.2.pdf)
