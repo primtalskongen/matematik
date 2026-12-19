@@ -1,11 +1,5 @@
 # Kompendier
 
-## Lineære funktioner
-
-## Klassisk geometri
-
-## Procent- og rentesregning
-
 # Træningsopgaver
 
 ## Procent- og rentesregning
